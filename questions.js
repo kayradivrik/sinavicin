@@ -6,7 +6,8 @@ const TOPICS = [
   { id: "h4", name: "4. Hafta: Zafiyet Tarama Araçları", short: "4. Hafta" },
   { id: "h5", name: "5-6. Hafta: Veri Sızıntısı & DLP", short: "5-6. Hafta" },
   { id: "h7", name: "7. Hafta: VPN & Şifreleme", short: "7. Hafta" },
-  { id: "kvkk", name: "KVKK (6698 Sayılı Kanun)", short: "KVKK" }
+  { id: "kvkk", name: "KVKK (6698 Sayılı Kanun)", short: "KVKK" },
+  { id: "cisco", name: "Cisco (Packet Tracer & CLI)", short: "Cisco" }
 ];
 
 const QUESTIONS = [
@@ -1075,5 +1076,256 @@ const QUESTIONS = [
     ],
     answer: 0,
     exp: "Tabloya göre Snort ve Suricata hem IDPS hem de NIDS türünde sınıflandırılmıştır."
+  },
+  // ================= CISCO (PACKET TRACER & CLI) =================
+  {
+    id: 101,
+    topic: "cisco",
+    q: "Cisco CLI'da Kullanıcı Modu'ndan (Switch>) Ayrıcalıklı Mod'a (Switch#) geçmek için hangi komut kullanılır?",
+    options: ["conf t", "enable", "login", "exit", "start"],
+    answer: 1,
+    exp: "'enable' (kısaca 'en') komutu kullanıcı modundan (>) ayrıcalıklı moda (#) geçiş yapar."
+  },
+  {
+    id: 102,
+    topic: "cisco",
+    q: "Cisco cihazlarda 'conf t' (configure terminal) komutu ne işe yarar?",
+    options: [
+      "Cihazı yeniden başlatır.",
+      "Ayrıcalıklı moddan Genel Yapılandırma Modu'na (Switch(config)#) geçer.",
+      "Tüm yapılandırmayı siler.",
+      "Arayüzlerin IP adreslerini listeler.",
+      "Cihazı kapatır."
+    ],
+    answer: 1,
+    exp: "'configure terminal' (conf t) komutu genel yapılandırma moduna (config)# geçmek için kullanılır."
+  },
+  {
+    id: 103,
+    topic: "cisco",
+    q: "Cisco Switch veya Router'ın adını 'R1' olarak değiştirmek için Genel Yapılandırma Modu'nda hangi komut yazılır?",
+    options: ["name R1", "set name R1", "hostname R1", "device R1", "rename R1"],
+    answer: 2,
+    exp: "'hostname R1' komutu cihazın adını R1 olarak değiştirir."
+  },
+  {
+    id: 104,
+    topic: "cisco",
+    q: "Cisco'da bir üst moda geri dönmek için hangi komut, doğrudan Ayrıcalıklı Mod'a (#) dönmek için ise hangi komut kullanılır?",
+    options: [
+      "exit - end",
+      "back - home",
+      "quit - reset",
+      "up - top",
+      "close - enable"
+    ],
+    answer: 0,
+    exp: "'exit' bir üst moda döner; 'end' (veya Ctrl+Z) hangi alt modda olunursa olunsun doğrudan ayrıcalıklı moda (#) döner."
+  },
+  {
+    id: 105,
+    topic: "cisco",
+    q: "Cisco cihazlarda yapılan ayarları RAM'den NVRAM'e kaydederek cihaz yeniden başladığında silinmemesini sağlayan komut hangisidir?",
+    options: [
+      "save all",
+      "copy running-config startup-config",
+      "show startup-config",
+      "erase startup-config",
+      "reload config"
+    ],
+    answer: 1,
+    exp: "'copy running-config startup-config' (kısaca 'copy run start' veya 'wr') çalışan yapılandırmayı kalıcı hafızaya (NVRAM) kaydeder."
+  },
+  {
+    id: 106,
+    topic: "cisco",
+    q: "Ayrıcalıklı moda (enable) geçişte MD5 ile şifrelenmiş (güvenli) parola koymak için hangi komut kullanılır?",
+    options: [
+      "enable password cisco",
+      "enable secret cisco",
+      "login password cisco",
+      "secret mode cisco",
+      "password encrypt cisco"
+    ],
+    answer: 1,
+    exp: "'enable secret' parolayı MD5 ile şifreli tutar ve 'enable password' komutundan daha güvenlidir."
+  },
+  {
+    id: 107,
+    topic: "cisco",
+    q: "Cisco cihazda düz metin (plain text) olarak görünen tüm parolaları yapılandırma dosyasında şifrelemek için hangi komut kullanılır?",
+    options: [
+      "encrypt all-passwords",
+      "service password-encryption",
+      "enable encryption",
+      "security password on",
+      "crypto password"
+    ],
+    answer: 1,
+    exp: "'service password-encryption' komutu running-config içindeki açık metin parolaların tamamını şifreler."
+  },
+  {
+    id: 108,
+    topic: "cisco",
+    q: "Cisco cihaza giriş yapılırken ekranda uyarı/karşılama mesajı göstermek için kullanılan komut hangisidir?",
+    options: [
+      "message login #Yetkisiz Giris Yasak#",
+      "banner motd #Yetkisiz Giris Yasak#",
+      "welcome #Yetkisiz Giris Yasak#",
+      "motd text #Yetkisiz Giris Yasak#",
+      "show banner #Yetkisiz Giris Yasak#"
+    ],
+    answer: 1,
+    exp: "'banner motd' (Message of the Day) cihaza bağlananlara uyarı mesajı gösterir."
+  },
+  {
+    id: 109,
+    topic: "cisco",
+    q: "Cisco Router'da bir arayüze (ör. GigabitEthernet0/0) girdikten sonra kapalı (administratively down) olan portu açmak/aktif etmek için hangi komut kullanılır?",
+    options: ["enable port", "port up", "no shutdown", "start interface", "active"],
+    answer: 2,
+    exp: "Router arayüzleri varsayılan olarak kapalıdır; 'no shutdown' (kısaca 'no sh') komutuyla aktif edilir."
+  },
+  {
+    id: 110,
+    topic: "cisco",
+    q: "Bir Router arayüzüne 192.168.1.1 IP adresini ve 255.255.255.0 alt ağ maskesini atamak için doğru komut hangisidir?",
+    options: [
+      "set ip 192.168.1.1 255.255.255.0",
+      "ip address 192.168.1.1 255.255.255.0",
+      "address 192.168.1.1 /24",
+      "ip config 192.168.1.1 255.255.255.0",
+      "assign ip 192.168.1.1 255.255.255.0"
+    ],
+    answer: 1,
+    exp: "Arayüz modunda (config-if)# 'ip address <IP> <SubnetMask>' komutu kullanılır."
+  },
+  {
+    id: 111,
+    topic: "cisco",
+    q: "Cisco cihazdaki tüm arayüzlerin IP adreslerini ve açık/kapalı (up/down) durumlarını özet tablo halinde görmek için hangi komut kullanılır?",
+    options: [
+      "show ip interface brief",
+      "show running-config",
+      "show version",
+      "show mac address-table",
+      "show vlan"
+    ],
+    answer: 0,
+    exp: "'show ip interface brief' (sh ip int br) tüm arayüzlerin IP ve durum özetini gösterir."
+  },
+  {
+    id: 112,
+    topic: "cisco",
+    q: "Cisco Switch üzerinde hangi porta hangi MAC adresinin bağlı olduğunu görmek için hangi komut kullanılır?",
+    options: [
+      "show arp table",
+      "show mac address-table",
+      "show ip route",
+      "show port mac",
+      "show switch table"
+    ],
+    answer: 1,
+    exp: "'show mac address-table' komutu Switch'in öğrendiği MAC adresi-port eşleşmelerini listeler."
+  },
+  {
+    id: 113,
+    topic: "cisco",
+    q: "Cisco Switch'e uzaktan Telnet veya SSH ile bağlanacak kullanıcılar için parola/ayar yapılan hat hangisidir?",
+    options: [
+      "line console 0",
+      "line vty 0 4",
+      "line aux 0",
+      "interface vlan 1",
+      "line serial 0"
+    ],
+    answer: 1,
+    exp: "'line vty 0 4' (veya 0 15) uzaktan Telnet/SSH bağlantıları için, 'line console 0' ise fiziksel konsol kablosu içindir."
+  },
+  {
+    id: 114,
+    topic: "cisco",
+    q: "Cisco Router'da yönlendirme tablosunu (routing table) görüntülemek için hangi komut kullanılır?",
+    options: [
+      "show route-table",
+      "show ip route",
+      "show network",
+      "show path",
+      "show gateway"
+    ],
+    answer: 1,
+    exp: "'show ip route' komutu Router'ın bağlı, statik (S) ve dinamik (R, O, D) yollarını gösterir."
+  },
+  {
+    id: 115,
+    topic: "cisco",
+    q: "Cisco Router'da 'ip route 192.168.2.0 255.255.255.0 10.0.0.2' komutu ne yapar?",
+    options: [
+      "192.168.2.0 ağına giden paketleri 10.0.0.2 sonraki sıçrama (next-hop) IP'sine yönlendiren statik rota ekler.",
+      "10.0.0.2 IP adresini engeller.",
+      "DHCP havuzu oluşturur.",
+      "RIP dinamik yönlendirmeyi başlatır.",
+      "Arayüze ikinci bir IP adresi verir."
+    ],
+    answer: 0,
+    exp: "'ip route <hedef_ağ> <maske> <next_hop_IP>' komutu statik yönlendirme (static routing) tanımlar."
+  },
+  {
+    id: 116,
+    topic: "cisco",
+    q: "Cisco Switch'te bir portu VLAN 10'a erişim (access) portu olarak atamak için hangi komut çifti kullanılır?",
+    options: [
+      "switchport mode access / switchport access vlan 10",
+      "vlan 10 / port add 10",
+      "switchport trunk vlan 10 / enable vlan",
+      "ip vlan 10 / no shutdown",
+      "access vlan 10 / mode port"
+    ],
+    answer: 0,
+    exp: "Önce 'switchport mode access' ile port erişim moduna alınır, ardından 'switchport access vlan 10' ile VLAN 10'a atanır."
+  },
+  {
+    id: 117,
+    topic: "cisco",
+    q: "Cisco dinamik yönlendirme protokollerinden hangisi uzaklık vektörü (distance vector) tabanlı olup en fazla 15 sıçrama (hop) destekler?",
+    options: ["OSPF", "EIGRP", "RIP", "BGP", "IS-IS"],
+    answer: 2,
+    exp: "RIP (Routing Information Protocol) hop sayısını metrik olarak kullanır ve maksimum 15 hop destekler (16 ulaşılamazdır)."
+  },
+  {
+    id: 118,
+    topic: "cisco",
+    q: "Cisco'da OSPF yönlendirme protokolünü başlatmak için Genel Yapılandırma Modu'nda hangi komut kullanılır?",
+    options: [
+      "enable ospf",
+      "router ospf 1",
+      "ip ospf start",
+      "protocol ospf 1",
+      "network ospf"
+    ],
+    answer: 1,
+    exp: "'router ospf <process-id>' (ör. router ospf 1) komutu OSPF yapılandırma modunu başlatır."
+  },
+  {
+    id: 119,
+    topic: "cisco",
+    q: "Cisco Switch'te bir portta Port Güvenliği'ni (Port Security) aktif etmek için arayüz modunda hangi komut yazılır?",
+    options: [
+      "enable port-security",
+      "switchport port-security",
+      "security port on",
+      "port lock enable",
+      "mac-filter enable"
+    ],
+    answer: 1,
+    exp: "Port access moduna alındıktan sonra 'switchport port-security' komutuyla port güvenliği etkinleştirilir."
+  },
+  {
+    id: 120,
+    topic: "cisco",
+    q: "Cisco Port Güvenliği'nde (Port Security) izinsiz bir MAC adresi bağlandığında portu tamamen kapatan (err-disabled yapan) varsayılan ihlal (violation) modu hangisidir?",
+    options: ["protect", "restrict", "shutdown", "block", "drop"],
+    answer: 2,
+    exp: "Port-security ihlal modları protect, restrict ve shutdown'dır; varsayılan olan 'shutdown' ihlal anında portu kapatır."
   }
 ];
