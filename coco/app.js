@@ -6,9 +6,13 @@
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (!parsed.bookmarks) parsed.bookmarks = [];
+        return parsed;
+      }
     } catch {}
-    return { theme: "dark", solvedIds: [], wrongIds: [] };
+    return { theme: "dark", solvedIds: [], wrongIds: [], bookmarks: [] };
   }
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
@@ -24,6 +28,7 @@
     bad: 0,
     sessionWrongIds: [],
     answered: false,
+    streak: 0,
     examAnswers: {}, // { qIndex: chosenIdx }
     secondsLeft: 0
   };
@@ -86,18 +91,29 @@
     $("stat-wrong").textContent = saved.wrongIds.length;
     $("wrong-count-badge").textContent = saved.wrongIds.length;
     $("btn-retry-wrong").disabled = saved.wrongIds.length === 0;
+    $("bookmark-count-badge").textContent = saved.bookmarks.length;
+    $("btn-bookmarks").disabled = saved.bookmarks.length === 0;
 
     const topicList = $("topic-list");
     topicList.innerHTML = "";
     TOPICS.forEach((t) => {
-      const count =
+      const list =
         t.id === "all"
-          ? QUESTIONS.length
-          : QUESTIONS.filter((q) => q.topic === t.id).length;
+          ? QUESTIONS
+          : QUESTIONS.filter((q) => q.topic === t.id);
+      const count = list.length;
+      const done = list.filter((q) => saved.solvedIds.includes(q.id)).length;
+      const pct = count ? Math.round((done / count) * 100) : 0;
 
       const btn = document.createElement("button");
       btn.className = "topic-btn";
-      btn.innerHTML = `<span>${t.name}</span><span class="count-pill">${count} soru</span>`;
+      btn.innerHTML = `
+        <div class="topic-row-top">
+          <span>${t.name}</span>
+          <span class="count-pill">${done}/${count} · %${pct}</span>
+        </div>
+        <div class="topic-mini-bar"><div class="topic-mini-fill" style="width:${pct}%"></div></div>
+      `;
       btn.addEventListener("click", () => startTopicQuiz(t.id));
       topicList.appendChild(btn);
     });
@@ -215,6 +231,24 @@
     $("quiz-topic-pill").textContent = topicObj ? topicObj.short : q.topic;
     $("question-text").textContent = q.q;
 
+    // Yıldız (Favori) & 50/50 & Seri durumu
+    const isStarred = saved.bookmarks.includes(q.id);
+    const starBtn = $("btn-star");
+    starBtn.textContent = isStarred ? "★" : "☆";
+    starBtn.classList.toggle("starred", isStarred);
+
+    const btn5050 = $("btn-5050");
+    btn5050.classList.toggle("hidden", isExam);
+    btn5050.disabled = false;
+
+    const streakEl = $("quiz-streak");
+    if (!isExam && (session.streak || 0) >= 2) {
+      streakEl.textContent = `🔥 ${session.streak}`;
+      streakEl.classList.remove("hidden");
+    } else {
+      streakEl.classList.add("hidden");
+    }
+
     const optionsList = $("options-list");
     optionsList.innerHTML = "";
 
@@ -265,12 +299,23 @@
 
     if (chosenIdx === q.answer) {
       session.ok++;
+      session.streak = (session.streak || 0) + 1;
       if (!saved.solvedIds.includes(q.id)) saved.solvedIds.push(q.id);
       saved.wrongIds = saved.wrongIds.filter((id) => id !== q.id);
     } else {
       session.bad++;
+      session.streak = 0;
       session.sessionWrongIds.push(q.id);
       if (!saved.wrongIds.includes(q.id)) saved.wrongIds.push(q.id);
+    }
+
+    $("btn-5050").disabled = true;
+    const streakEl = $("quiz-streak");
+    if (session.streak >= 2) {
+      streakEl.textContent = `🔥 ${session.streak}`;
+      streakEl.classList.remove("hidden");
+    } else {
+      streakEl.classList.add("hidden");
     }
 
     saveState();
@@ -349,6 +394,85 @@
   $("btn-exam-mode").addEventListener("click", () => startExamMode());
   $("btn-cisco-lab").addEventListener("click", () => openCiscoLab());
   $("btn-retry-wrong").addEventListener("click", () => startWrongQuiz());
+  $("btn-bookmarks").addEventListener("click", () => {
+    if (saved.bookmarks.length === 0) return;
+    let list = QUESTIONS.filter((q) => saved.bookmarks.includes(q.id));
+    if ($("chk-shuffle").checked) list = shuffle(list);
+    topbarTitle.textContent = "Kayıtlı Sorular";
+    session = {
+      mode: "topic",
+      topicId: "bookmarks",
+      questions: list,
+      index: 0,
+      ok: 0,
+      bad: 0,
+      streak: 0,
+      sessionWrongIds: [],
+      answered: false,
+      examAnswers: {},
+      secondsLeft: 0
+    };
+    showScreen("quiz");
+    renderQuestion();
+  });
+
+  $("btn-weakest").addEventListener("click", () => {
+    const realTopics = TOPICS.filter((t) => t.id !== "all");
+    let weakest = realTopics[0];
+    let minScore = Infinity;
+    realTopics.forEach((t) => {
+      const list = QUESTIONS.filter((q) => q.topic === t.id);
+      const done = list.filter((q) => saved.solvedIds.includes(q.id)).length;
+      const pct = list.length ? done / list.length : 1;
+      if (pct < minScore) {
+        minScore = pct;
+        weakest = t;
+      }
+    });
+    startTopicQuiz(weakest.id);
+  });
+
+  $("btn-star").addEventListener("click", () => {
+    const q = session.questions[session.index];
+    if (!q) return;
+    if (saved.bookmarks.includes(q.id)) {
+      saved.bookmarks = saved.bookmarks.filter((id) => id !== q.id);
+    } else {
+      saved.bookmarks.push(q.id);
+    }
+    saveState();
+    const isStarred = saved.bookmarks.includes(q.id);
+    $("btn-star").textContent = isStarred ? "★" : "☆";
+    $("btn-star").classList.toggle("starred", isStarred);
+  });
+
+  $("btn-5050").addEventListener("click", () => {
+    if (session.answered || session.mode === "exam") return;
+    const q = session.questions[session.index];
+    const wrongIndices = [0, 1, 2, 3, 4].filter((i) => i !== q.answer);
+    const toEliminate = shuffle(wrongIndices).slice(0, 2);
+    const buttons = $("options-list").querySelectorAll(".option-btn");
+    toEliminate.forEach((idx) => {
+      if (buttons[idx]) buttons[idx].classList.add("eliminated");
+    });
+    $("btn-5050").disabled = true;
+  });
+
+  // Klavye kısayolları (A-E / 1-5 ve Enter)
+  document.addEventListener("keydown", (e) => {
+    if (screenQuiz.classList.contains("hidden")) return;
+    const key = e.key.toLowerCase();
+    const map = { a: 0, b: 1, c: 2, d: 3, e: 4, "1": 0, "2": 1, "3": 2, "4": 3, "5": 4 };
+    if (key in map) {
+      const buttons = $("options-list").querySelectorAll(".option-btn");
+      const btn = buttons[map[key]];
+      if (btn && !btn.disabled && !btn.classList.contains("eliminated")) {
+        selectOption(map[key]);
+      }
+    } else if (key === "enter" && !$("btn-next").classList.contains("hidden")) {
+      $("btn-next").click();
+    }
+  });
   $("btn-result-retry-wrong").addEventListener("click", () =>
     startWrongQuiz(session.sessionWrongIds)
   );

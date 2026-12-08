@@ -1,4 +1,4 @@
-const CACHE_NAME = "guvenlik-sinav-v11";
+const CACHE_NAME = "guvenlik-sinav-v12";
 const ASSETS = [
   "/coco/",
   "/coco/index.html",

@@ -58,6 +58,15 @@
         🔁 Yanlışlarımı Tekrar Et (<span id="wrong-count-badge">0</span>)
       </button>
 
+      <div class="quick-grid">
+        <button id="btn-bookmarks" class="btn btn-bookmark" disabled>
+          ⭐ Kayıtlı (<span id="bookmark-count-badge">0</span>)
+        </button>
+        <button id="btn-weakest" class="btn btn-weak">
+          🎯 En Zayıf Konu
+        </button>
+      </div>
+
       <!-- Karıştır seçeneği -->
       <label class="toggle-row">
         <span>Soruları Karıştır</span>
@@ -86,7 +95,14 @@
         <div class="progress-fill" id="quiz-progress-bar"></div>
       </div>
 
-      <div class="topic-pill" id="quiz-topic-pill">1. Hafta</div>
+      <div class="quiz-top-row">
+        <div class="topic-pill" id="quiz-topic-pill">1. Hafta</div>
+        <div class="quiz-tools">
+          <span class="streak-pill hidden" id="quiz-streak">🔥 0</span>
+          <button id="btn-5050" class="mini-tool-btn" title="2 Yanlış Şıkkı Ele">50/50</button>
+          <button id="btn-star" class="mini-tool-btn" title="Soruyu Kaydet">☆</button>
+        </div>
+      </div>
 
       <div class="question-card">
         <p id="question-text" class="question-text"></p>
