@@ -2,7 +2,7 @@
   "name": "Güvenlik Ürünleri Sınav Hazırlık",
   "short_name": "Güvenlik Sınav",
   "description": "Güvenlik Ürünleri Yönetimi dersi 5 şıklı mobil sınav hazırlık uygulaması",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
