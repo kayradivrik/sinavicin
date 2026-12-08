@@ -1475,5 +1475,133 @@ const QUESTIONS = [
     ],
     answer: 0,
     exp: "Cisco IOS yanlış yazılan komutun tam yerini '^' işaretiyle göstererek '% Invalid input detected at '^' marker.' uyarısını verir."
+  },
+  {
+    id: 132,
+    topic: "cisco",
+    q: "Cisco Router'da OSPF yönlendirme protokolüyle öğrenilen yollar 'show ip route' çıktısında hangi harf ve hangi yönetim mesafesi (AD) ile görünür?",
+    options: [
+      "O harfi ve 110",
+      "D harfi ve 90",
+      "R harfi ve 120",
+      "S harfi ve 1",
+      "C harfi ve 0"
+    ],
+    answer: 0,
+    exp: "OSPF yönlendirme tablosunda 'O' harfi ve 110 yönetim mesafesiyle gösterilir (Static: S/1, EIGRP: D/90, OSPF: O/110, RIP: R/120)."
+  },
+  {
+    id: 133,
+    topic: "cisco",
+    q: "Tek alanlı (single-area) OSPF yapılandırmasında 192.168.5.0/24 ağını OSPF'e duyurmak için hangi komut doğrudur?",
+    options: [
+      "network 192.168.5.0 0.0.0.255 area 0",
+      "network 192.168.5.0 255.255.255.0",
+      "ospf add 192.168.5.0 /24",
+      "ip route 192.168.5.0 area 0",
+      "area 0 network 192.168.5.0"
+    ],
+    answer: 0,
+    exp: "OSPF'te wildcard mask ve alan numarası (genellikle backbone alanı 'area 0') zorunludur: network 192.168.5.0 0.0.0.255 area 0."
+  },
+  {
+    id: 134,
+    topic: "cisco",
+    q: "İki Cisco Switch arasında birden fazla VLAN trafiğini (802.1Q etiketlemesi ile) tek bir kablo üzerinden taşımak için kullanılan port modu hangisidir?",
+    options: ["Access modu", "Trunk modu", "Dynamic Auto", "Shutdown modu", "Console modu"],
+    answer: 1,
+    exp: "Access port tek bir VLAN taşır (PC bağlantısı); Trunk port (switchport mode trunk) ise Switch-to-Switch arasında birden fazla VLAN taşır."
+  },
+  {
+    id: 135,
+    topic: "cisco",
+    q: "Cisco Switch'te bir Trunk portundan yalnızca VLAN 10, 20 ve 30'un geçmesine izin vermek için hangi komut kullanılır?",
+    options: [
+      "switchport trunk allowed vlan 10,20,30",
+      "switchport access vlan 10,20,30",
+      "vlan allow 10 20 30",
+      "trunk permit 10-30",
+      "ip vlan allowed 10,20,30"
+    ],
+    answer: 0,
+    exp: "'switchport trunk allowed vlan 10,20,30' komutu Trunk hattından geçebilecek VLAN'ları sınırlar."
+  },
+  {
+    id: 136,
+    topic: "cisco",
+    q: "Port Security ihlal modlarından hangisi izinsiz MAC trafiğini keser, portu KAPATMAZ ancak log/SNMP uyarısı üretir ve ihlal sayacını artırır?",
+    options: ["shutdown", "restrict", "protect", "block", "disable"],
+    answer: 1,
+    exp: "Shutdown portu tamamen kapatır; Restrict trafiği kesip log/uyarı üretir; Protect ise trafiği sessizce keser ve uyarı üretmez."
+  },
+  {
+    id: 137,
+    topic: "cisco",
+    q: "Port Security yapılandırmasında 'switchport port-security mac-address sticky' komutu ne işe yarar?",
+    options: [
+      "Portu kalıcı olarak kapatır.",
+      "Porta bağlanan cihazın MAC adresini otomatik öğrenip running-config'e ekler.",
+      "Tüm VLAN'ları siler.",
+      "Switch'e uzaktan SSH erişimini açar.",
+      "MAC tablosunu her 10 saniyede bir sıfırlar."
+    ],
+    answer: 1,
+    exp: "'mac-address sticky' komutu porta takılan cihazın MAC adresini elle yazmaya gerek kalmadan dinamik olarak öğrenip güvenli listeye sabitler."
+  },
+  {
+    id: 138,
+    topic: "cisco",
+    q: "EIGRP ile RIP protokolleri karşılaştırıldığında aşağıdaki ifadelerden hangisi DOĞRUDUR?",
+    options: [
+      "RIP bant genişliği ve gecikmeye bakar, EIGRP sadece hop sayısına bakar.",
+      "EIGRP bant genişliği ve gecikmeye bakar, RIP'e göre çok daha hızlı yakınsar (convergence).",
+      "RIP'in yönetim mesafesi 90, EIGRP'nin yönetim mesafesi 120'dir.",
+      "EIGRP en fazla 15 hop destekler.",
+      "Her iki protokol de yönlendirme tablosunda 'O' harfiyle gösterilir."
+    ],
+    answer: 1,
+    exp: "EIGRP (AD: 90, harf: D) bant genişliği ve gecikmeyi kullanarak çok hızlı yakınsar; RIP (AD: 120, harf: R) sadece hop sayısına bakar (max 15)."
+  },
+  {
+    id: 139,
+    topic: "cisco",
+    q: "Cisco cihazda fiziksel konsol kablosuyla bağlanan kullanıcıya parola koymak için hangi hat yapılandırılır?",
+    options: [
+      "line vty 0 4",
+      "line console 0",
+      "interface vlan 1",
+      "router console 0",
+      "enable line 0"
+    ],
+    answer: 1,
+    exp: "'line console 0' fiziksel konsol bağlantısı için, 'line vty 0 4' ise uzaktan Telnet/SSH bağlantıları içindir."
+  },
+  {
+    id: 140,
+    topic: "cisco",
+    q: "Cisco CLI komut modları en düşük yetkiden en detaylı yapılandırmaya doğru nasıl sıralanır?",
+    options: [
+      "Switch> (User) -> Switch# (Privileged) -> Switch(config)# (Global) -> Switch(config-if)# (Interface)",
+      "Switch# -> Switch> -> Switch(config-if)# -> Switch(config)#",
+      "Switch(config)# -> Switch> -> Switch# -> Switch(config-if)#",
+      "Switch(config-if)# -> Switch(config)# -> Switch# -> Switch>",
+      "Switch> -> Switch(config)# -> Switch# -> Switch(config-if)#"
+    ],
+    answer: 0,
+    exp: "Sıra: User EXEC (>) --enable--> Privileged EXEC (#) --conf t--> Global Config (config)# --int fa0/1--> Interface Config (config-if)#."
+  },
+  {
+    id: 141,
+    topic: "cisco",
+    q: "Alt ağ maskesi 255.255.255.0 (/24) olan bir ağın OSPF/EIGRP'de kullanılacak Wildcard Maskesi nedir?",
+    options: [
+      "0.0.0.255",
+      "0.0.0.3",
+      "0.0.255.255",
+      "255.255.255.0",
+      "0.0.0.15"
+    ],
+    answer: 0,
+    exp: "Wildcard maske = 255.255.255.255 - Subnet Mask. 255.255.255.255 - 255.255.255.0 = 0.0.0.255 (/30 için 0.0.0.3)."
   }
 ];

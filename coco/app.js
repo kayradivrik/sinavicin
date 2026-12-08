@@ -1497,6 +1497,152 @@
   });
 
   $("btn-cisco-reset").addEventListener("click", () => loadCiscoLab(activeLabIdx));
+  $("btn-cisco-quiz").addEventListener("click", () => startTopicQuiz("cisco"));
+
+  // ================= GÖRSEL ÖĞRENME DİYAGRAMLARI (OFFLINE SVG) =================
+  const STUDY_VISUALS = [
+    {
+      keywords: "osi tcp ip port mac katman fiziksel taşıma ağ veri bağlantısı",
+      title: "📊 Görsel 1 · OSI 7 Katman & Paket Başlıkları",
+      caption: "Hafızaya kazı: L4 = PORT (Taşıma), L3 = IP (Ağ / Router), L2 = MAC (Veri Bağlantısı / Switch), L1 = Sinyal/Kablo (Hub).",
+      svg: `<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="220" rx="12" fill="#0b1222"/>
+        <g font-family="system-ui,sans-serif" font-size="11" font-weight="700">
+          <rect x="14" y="12" width="240" height="24" rx="6" fill="#6366f1"/><text x="24" y="28" fill="#fff">7. Uygulama (HTTP, DNS, FTP)</text>
+          <rect x="14" y="40" width="240" height="24" rx="6" fill="#7c3aed"/><text x="24" y="56" fill="#fff">6. Sunum (.jpeg, Şifreleme)</text>
+          <rect x="14" y="68" width="240" height="24" rx="6" fill="#8b5cf6"/><text x="24" y="84" fill="#fff">5. Oturum (Bağlantı Kur/Bitir)</text>
+          <rect x="14" y="96" width="240" height="24" rx="6" fill="#2563eb"/><text x="24" y="112" fill="#fff">4. Taşıma → PORT + Parçalama</text>
+          <rect x="14" y="124" width="240" height="24" rx="6" fill="#0d9488"/><text x="24" y="140" fill="#fff">3. Ağ → IP Adresi + Router</text>
+          <rect x="14" y="152" width="240" height="24" rx="6" fill="#059669"/><text x="24" y="168" fill="#fff">2. Veri Bağlantısı → MAC + Switch</text>
+          <rect x="14" y="180" width="240" height="24" rx="6" fill="#475569"/><text x="24" y="196" fill="#fff">1. Fiziksel → Bakır/Fiber/RF (Hub)</text>
+
+          <rect x="272" y="12" width="234" height="80" rx="8" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="1.5"/>
+          <text x="389" y="48" text-anchor="middle" fill="#c4b5fd" font-size="12">TCP/IP: Uygulama</text>
+          <text x="389" y="66" text-anchor="middle" fill="#94a3b8" font-size="10">(OSI 5 + 6 + 7 Birleşik)</text>
+
+          <rect x="272" y="96" width="234" height="24" rx="6" fill="#172554" stroke="#3b82f6"/>
+          <text x="389" y="112" text-anchor="middle" fill="#93c5fd">TCP/IP: Taşıma (TCP / UDP)</text>
+
+          <rect x="272" y="124" width="234" height="24" rx="6" fill="#042f2e" stroke="#14b8a6"/>
+          <text x="389" y="140" text-anchor="middle" fill="#5eead4">TCP/IP: İnternet (IP)</text>
+
+          <rect x="272" y="152" width="234" height="52" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+          <text x="389" y="176" text-anchor="middle" fill="#6ee7b7" font-size="12">TCP/IP: Ağ Erişimi</text>
+          <text x="389" y="193" text-anchor="middle" fill="#94a3b8" font-size="10">(OSI 1 + 2 Birleşik)</text>
+        </g>
+      </svg>`
+    },
+    {
+      keywords: "vlan trunk access ping switch cisco 802.1q",
+      title: "🔀 Görsel 2 · VLAN, Trunk & Ping Kuralı",
+      caption: "Aynı VLAN'daki PC0 ve PC1 birbirine Ping atar ✓. Farklı VLAN'daki PC2'ye Router olmadan Ping atılamaz ✗. Switch-Switch arası Trunk (802.1Q) kullanılır.",
+      svg: `<svg viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="175" rx="12" fill="#0b1222"/>
+        <g font-family="system-ui,sans-serif" font-weight="700">
+          <!-- Switch 1 -->
+          <rect x="145" y="18" width="110" height="36" rx="8" fill="#0d9488"/>
+          <text x="200" y="40" text-anchor="middle" fill="#fff" font-size="12">SWITCH 1</text>
+          <!-- Switch 2 -->
+          <rect x="375" y="18" width="110" height="36" rx="8" fill="#0d9488"/>
+          <text x="430" y="40" text-anchor="middle" fill="#fff" font-size="12">SWITCH 2</text>
+          <!-- Trunk Line -->
+          <line x1="255" y1="36" x2="375" y2="36" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="6 3"/>
+          <text x="315" y="28" text-anchor="middle" fill="#fbbf24" font-size="10">TRUNK (802.1Q)</text>
+          <text x="315" y="51" text-anchor="middle" fill="#94a3b8" font-size="9">VLAN 10,20,30</text>
+          <!-- Access lines -->
+          <line x1="170" y1="54" x2="75" y2="105" stroke="#3b82f6" stroke-width="2"/>
+          <line x1="200" y1="54" x2="200" y2="105" stroke="#3b82f6" stroke-width="2"/>
+          <line x1="230" y1="54" x2="340" y2="105" stroke="#ec4899" stroke-width="2"/>
+          <!-- PCs -->
+          <rect x="25" y="105" width="100" height="44" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="75" y="124" text-anchor="middle" fill="#fff" font-size="11">PC0 (Fa0/1)</text>
+          <text x="75" y="140" text-anchor="middle" fill="#60a5fa" font-size="10">VLAN 10 · Access</text>
+
+          <rect x="150" y="105" width="100" height="44" rx="8" fill="#172554" stroke="#3b82f6" stroke-width="1.5"/>
+          <text x="200" y="124" text-anchor="middle" fill="#fff" font-size="11">PC1 (Fa0/2)</text>
+          <text x="200" y="140" text-anchor="middle" fill="#60a5fa" font-size="10">VLAN 10 · Access</text>
+
+          <rect x="290" y="105" width="110" height="44" rx="8" fill="#4a044e" stroke="#ec4899" stroke-width="1.5"/>
+          <text x="345" y="124" text-anchor="middle" fill="#fff" font-size="11">PC2 (Fa0/3)</text>
+          <text x="345" y="140" text-anchor="middle" fill="#f472b6" font-size="10">VLAN 20 · Access</text>
+
+          <!-- Ping arrows -->
+          <text x="137" y="166" text-anchor="middle" fill="#4ade80" font-size="10">✓ PC0 ↔ PC1 Ping OK</text>
+          <text x="275" y="166" text-anchor="middle" fill="#f87171" font-size="10">✗ PC1 ↔ PC2 Ping YOK</text>
+        </g>
+      </svg>`
+    },
+    {
+      keywords: "routing yönlendirme static rip eigrp ospf ad metrik 90 110 120 hop",
+      title: "🌐 Görsel 3 · Yönlendirme Protokolleri Kıyas (AD & Kod)",
+      caption: "Yönetim Mesafesi (AD) ne kadar KÜÇÜKSE Router o yola o kadar çok güvenir! Static (1) > EIGRP (90) > OSPF (110) > RIP (120).",
+      svg: `<svg viewBox="0 0 520 165" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="165" rx="12" fill="#0b1222"/>
+        <g font-family="system-ui,sans-serif" font-size="11" font-weight="700">
+          <rect x="14" y="14" width="492" height="30" rx="7" fill="#172554" stroke="#3b82f6"/>
+          <text x="26" y="33" fill="#60a5fa">S · STATIC</text>
+          <text x="140" y="33" fill="#fff">AD: 1</text>
+          <text x="215" y="33" fill="#cbd5e1" font-size="10">Elle yazılır · Küçük ağlar · Otomatik güncellenmez</text>
+
+          <rect x="14" y="51" width="492" height="30" rx="7" fill="#042f2e" stroke="#14b8a6"/>
+          <text x="26" y="70" fill="#2dd4bf">D · EIGRP</text>
+          <text x="140" y="70" fill="#fff">AD: 90</text>
+          <text x="215" y="70" fill="#cbd5e1" font-size="10">Cisco · Bant genişliği+Gecikme · Çok hızlı yakınsama</text>
+
+          <rect x="14" y="88" width="492" height="30" rx="7" fill="#2e1065" stroke="#8b5cf6"/>
+          <text x="26" y="107" fill="#c4b5fd">O · OSPF</text>
+          <text x="140" y="107" fill="#fff">AD: 110</text>
+          <text x="215" y="107" fill="#cbd5e1" font-size="10">Link-State · Cost (Maliyet) · Area 0 · Açık standart</text>
+
+          <rect x="14" y="125" width="492" height="30" rx="7" fill="#450a0a" stroke="#ef4444"/>
+          <text x="26" y="144" fill="#fca5a5">R · RIP</text>
+          <text x="140" y="144" fill="#fff">AD: 120</text>
+          <text x="215" y="144" fill="#cbd5e1" font-size="10">Distance-Vector · Hop Count · Max 15 Hop (16 erişilmez)</text>
+        </g>
+      </svg>`
+    },
+    {
+      keywords: "firewall waf ids ips dlp vpn güvenlik katman savunma",
+      title: "🛡️ Görsel 4 · Kurumsal Ağ Savunma Hattı",
+      caption: "Trafik sırayla Firewall/WAF'tan geçer → IPS aktif olarak engeller (IDS sadece loglar) → DLP hassas verinin (Rest/Use/Motion) dışarı sızmasını önler.",
+      svg: `<svg viewBox="0 0 520 135" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="135" rx="12" fill="#0b1222"/>
+        <g font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle">
+          <rect x="12" y="38" width="76" height="56" rx="10" fill="#334155"/>
+          <text x="50" y="63" fill="#fff" font-size="11">İnternet</text>
+          <text x="50" y="80" fill="#94a3b8" font-size="9">VPN Tüneli</text>
+
+          <text x="99" y="70" fill="#64748b" font-size="14">→</text>
+
+          <rect x="110" y="38" width="90" height="56" rx="10" fill="#dc2626"/>
+          <text x="155" y="63" fill="#fff" font-size="11">Firewall/WAF</text>
+          <text x="155" y="80" fill="#fecaca" font-size="9">NAT · HTTP · DPI</text>
+
+          <text x="211" y="70" fill="#64748b" font-size="14">→</text>
+
+          <rect x="222" y="20" width="92" height="44" rx="8" fill="#2563eb"/>
+          <text x="268" y="40" fill="#fff" font-size="11">IPS (Aktif)</text>
+          <text x="268" y="55" fill="#bfdbfe" font-size="9">Paketi Engeller</text>
+
+          <rect x="222" y="72" width="92" height="44" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="268" y="92" fill="#38bdf8" font-size="11">IDS (Pasif)</text>
+          <text x="268" y="107" fill="#94a3b8" font-size="9">İzler + Loglar</text>
+
+          <text x="325" y="70" fill="#64748b" font-size="14">→</text>
+
+          <rect x="336" y="38" width="80" height="56" rx="10" fill="#0d9488"/>
+          <text x="376" y="63" fill="#fff" font-size="11">Switch</text>
+          <text x="376" y="80" fill="#ccfbf1" font-size="9">VLAN · PortSec</text>
+
+          <text x="427" y="70" fill="#64748b" font-size="14">→</text>
+
+          <rect x="438" y="38" width="70" height="56" rx="10" fill="#7c3aed"/>
+          <text x="473" y="63" fill="#fff" font-size="11">DLP</text>
+          <text x="473" y="80" fill="#ddd6fe" font-size="9">Sızıntı Önle</text>
+        </g>
+      </svg>`
+    }
+  ];
 
   // ================= HIZLI ÖZET & EZBER KARTLARI =================
   const STUDY_DATA = [
@@ -1579,6 +1725,27 @@
 
   function renderStudyCards(filterText = "") {
     const q = filterText.trim().toLowerCase();
+
+    // Görselleri çiz (arama varsa eşleşenleri göster)
+    const visWrap = $("study-visuals");
+    if (visWrap) {
+      visWrap.innerHTML = "";
+      STUDY_VISUALS.forEach((v) => {
+        if (
+          q &&
+          !v.title.toLowerCase().includes(q) &&
+          !v.caption.toLowerCase().includes(q) &&
+          !v.keywords.includes(q)
+        ) {
+          return;
+        }
+        const div = document.createElement("div");
+        div.className = "visual-card";
+        div.innerHTML = `<h4>${v.title}</h4>${v.svg}<p class="visual-caption">${v.caption}</p>`;
+        visWrap.appendChild(div);
+      });
+    }
+
     const container = $("study-cards");
     container.innerHTML = "";
 

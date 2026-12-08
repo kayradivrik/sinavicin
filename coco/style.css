@@ -895,6 +895,41 @@ body {
   gap: 12px;
 }
 
+.study-visuals {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.visual-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.visual-card h4 {
+  font-size: 0.9rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.visual-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.visual-caption {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
 .study-search {
   width: 100%;
   padding: 12px 14px;
