@@ -33,6 +33,7 @@
   const screenQuiz = $("screen-quiz");
   const screenResult = $("screen-result");
   const screenCisco = $("screen-cisco");
+  const screenStudy = $("screen-study");
   const homeBtn = $("home-btn");
   const topbarTitle = $("topbar-title");
   const themeToggle = $("theme-toggle");
@@ -63,6 +64,7 @@
     screenQuiz.classList.toggle("hidden", name !== "quiz");
     screenResult.classList.toggle("hidden", name !== "result");
     screenCisco.classList.toggle("hidden", name !== "cisco");
+    screenStudy.classList.toggle("hidden", name !== "study");
     homeBtn.classList.toggle("hidden", name === "home");
     if (name === "home") {
       topbarTitle.textContent = "Güvenlik Sınav";
@@ -343,6 +345,7 @@
     showScreen("result");
   }
 
+  $("btn-study-mode").addEventListener("click", () => openStudyMode());
   $("btn-exam-mode").addEventListener("click", () => startExamMode());
   $("btn-cisco-lab").addEventListener("click", () => openCiscoLab());
   $("btn-retry-wrong").addEventListener("click", () => startWrongQuiz());
@@ -770,6 +773,116 @@
   });
 
   $("btn-cisco-reset").addEventListener("click", () => loadCiscoLab(activeLabIdx));
+
+  // ================= HIZLI ÖZET & EZBER KARTLARI =================
+  const STUDY_DATA = [
+    {
+      title: "1. Hafta · OSI, Topoloji & Cihazlar",
+      items: [
+        ["Taşıma Katmanı", "Veriyi parçalar/sıralar, kaynak-hedef PORT ekler."],
+        ["Ağ Katmanı", "Yönlendirme yapar, kaynak-hedef IP adresi ekler."],
+        ["Veri Bağlantısı", "Kaynak-hedef MAC adresi ekler, bitlere dönüştürür."],
+        ["Hub vs Switch", "Hub: Half-duplex, CSMA/CD, tüm portlara yollar. Switch: Full-duplex, MAC tablosu kullanır."],
+        ["UTM", "Firewall + Antivirüs + Web Filtreleme + Hotspot tek cihazda."]
+      ]
+    },
+    {
+      title: "2. Hafta · STS (Saldırı Tespit Sistemleri)",
+      items: [
+        ["Snort", "4 modül, 3 mod (Sniffer, Logger, NIDS), Hibrit mimari, IDPS/NIDS."],
+        ["SELKS", "Debian üzerine: Suricata, Elasticsearch, Logstash, Kibana, Scirius."],
+        ["KFSensor", "Windows tabanlı Honeypot IDS, .txt log tutar."],
+        ["Gerçek Zamanlı Olmayanlar", "Haystack, Tripwire, FIRE."],
+        ["Dağıtık Mimariler", "Emerald, Ossec (HIDS), DIDS."]
+      ]
+    },
+    {
+      title: "3. Hafta · Firewall, IDS/IPS & WAF",
+      items: [
+        ["IDS vs IPS", "IDS pasiftir (tespit + log); IPS aktiftir (engeller, paketi bırakır)."],
+        ["IPS 3 Gereksinim", "Performans, Hız, Doğruluk."],
+        ["Devre Düzeyi (Circuit)", "TCP tokalaşmasını gözlemler, sanal devre kurar."],
+        ["NGFW", "Derin paket incelemesi (DPI) + Durum denetimi + IPS/Antivirüs."],
+        ["WAF", "HTTP trafiğini analiz eder; Hat içi, Endpoint veya Bulut olarak dağıtılır."]
+      ]
+    },
+    {
+      title: "4. Hafta · Pentest & Zafiyet Araçları",
+      items: [
+        ["NMAP / Wireshark", "NMAP: Ağ & port tarama. Wireshark: Grafik arayüzle paket analizi."],
+        ["Aircrack-NG", "802.11a/b/g kablosuz ağlarda WEP ve WPA/WPA2-PSK kırıcı."],
+        ["SET / BeEF", "SET: Sosyal mühendislik İsviçre çakısı. BeEF: Web tarayıcı odaklı."],
+        ["Burp Suite / W3AF / SQLmap", "Burp: HTTP/S proxy. W3AF: Web zafiyet tarayıcı. SQLmap: SQL Injection."]
+      ]
+    },
+    {
+      title: "5-6. Hafta · Veri Sızıntısı & DLP",
+      items: [
+        ["INFOWATCH 2017", "%69,8 ağ üzerinden | %60,5 içeriden | %64,8 kişisel veriler."],
+        ["3 Veri Durumu", "Data-at-Rest (Durağan), Data-in-Use (Kullanımda), Data-in-Motion (Hareketli)."],
+        ["Bağlam vs İçerik", "Bağlam: Meta veri (zaman/boyut/alıcı). İçerik: Regex (TCKN/Kart), Hash, TF/IDF."],
+        ["DLP 4 Zorluk", "Şifreleme, Erişim kontrolü, Uyarlama/güncelleme, İnsan faktörü."]
+      ]
+    },
+    {
+      title: "7. Hafta · VPN & Şifreleme",
+      items: [
+        ["VPN Protokolleri", "PPTP: 128-bit en eski/zayıf. IKEv2: MS+Cisco hızlı. L2TP: IPsec/yavaş. OpenVPN: Açık kaynak."],
+        ["Simetrik (Tek Anahtar)", "Hızlıdır, en büyük sorunu anahtar dağıtımıdır. Örnek: DES, AES (2001), Blowfish (4KB RAM)."],
+        ["Asimetrik (Açık+Özel)", "DH (1976, sadece anahtar değişimi), RSA (1977, asal sayılar, e-imza)."],
+        ["Hash (Özet)", "Anahtarsızdır; bütünlük denetimi ve şifre saklamada kullanılır."]
+      ]
+    },
+    {
+      title: "KVKK (6698 Sayılı Kanun)",
+      items: [
+        ["Kanun & Tarih", "6698 sayılı kanun, 7 Nisan 2016 Resmî Gazete."],
+        ["Özel Nitelikli Veriler", "Sağlık, cinsel hayat, biyometrik, genetik, din, ırk, siyasi düşünce (Ad/adres DEĞİL)."],
+        ["Süreler", "Veri sorumlusuna başvuru cevabı: en geç 30 gün. Kurula şikayet: 30 gün / her halde 60 gün."],
+        ["Kurul & Sicil", "9 üye, 4 yıl görev süresi. Veri sorumluları sicili: VERBİS."]
+      ]
+    },
+    {
+      title: "Cisco · Blok 1 & Blok 2 Kilit Tablo",
+      items: [
+        ["VLAN & Ping", "vlan 10 -> name -> int fa0/1 -> switchport mode access -> switchport access vlan 10. Farklı VLAN'lar ping atamaz!"],
+        ["Router Portu", "int g0/0 -> ip address ... ... -> no shutdown (yazılmazsa port kapalı kalır!)."],
+        ["Port Security 3 Mod", "Shutdown (kapatır, varsayılan) | Restrict (keser+uyarır) | Protect (sessizce keser)."],
+        ["Yönlendirme Kıyas", "Static (S, AD:1) | RIP (R, AD:120, max 15 hop) | OSPF (O, AD:110) | EIGRP (D, AD:90, hızlı yakınsama)."]
+      ]
+    }
+  ];
+
+  function openStudyMode() {
+    topbarTitle.textContent = "Hızlı Özet & Ezber";
+    showScreen("study");
+    const container = $("study-cards");
+    container.innerHTML = "";
+    STUDY_DATA.forEach((sec) => {
+      const card = document.createElement("div");
+      card.className = "study-card";
+      const listHtml = sec.items
+        .map(
+          ([k, v]) =>
+            `<li><b>${k}:</b> <span class="study-val">${v}</span></li>`
+        )
+        .join("");
+      card.innerHTML = `<h3>${sec.title}</h3><ul class="study-list">${listHtml}</ul>`;
+      container.appendChild(card);
+    });
+    container.querySelectorAll(".study-val").forEach((el) => {
+      el.addEventListener("click", () => el.classList.toggle("revealed"));
+    });
+    container.classList.toggle("blur-active", $("chk-blur-mode").checked);
+  }
+
+  $("chk-blur-mode").addEventListener("change", (e) => {
+    const container = $("study-cards");
+    container.classList.toggle("blur-active", e.target.checked);
+    if (e.target.checked) {
+      container.querySelectorAll(".study-val").forEach((el) => el.classList.remove("revealed"));
+    }
+  });
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

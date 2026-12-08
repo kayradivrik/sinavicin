@@ -596,3 +596,88 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
+
+/* Study / Cheat-Sheet Screen */
+.btn-study {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.study-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mini-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.mini-toggle input {
+  accent-color: #7c3aed;
+}
+
+.study-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.study-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #7c3aed;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.study-card h3 {
+  font-size: 0.96rem;
+  color: #a78bfa;
+  margin-bottom: 8px;
+}
+
+[data-theme="light"] .study-card h3 {
+  color: #6d28d9;
+}
+
+.study-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.study-list li {
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.study-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.study-val {
+  transition: filter 0.15s;
+}
+
+.blur-active .study-val:not(.revealed) {
+  filter: blur(5px);
+  user-select: none;
+  cursor: pointer;
+}

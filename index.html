@@ -42,6 +42,10 @@
       </section>
 
       <!-- Deneme Sınavı + Cisco Komut Pratiği + Yanlışları Tekrar Et -->
+      <button id="btn-study-mode" class="btn btn-study full-width">
+        ⚡ Hızlı Özet & Ezber Kartları (Sınava Çalış)
+      </button>
+
       <button id="btn-exam-mode" class="btn btn-primary full-width">
         ⏱ Deneme Sınavı Başlat (25 Soru · 25 Dk)
       </button>
@@ -157,6 +161,18 @@
         <button id="btn-cisco-hint" class="btn btn-ghost">💡 İpucu Göster</button>
         <button id="btn-cisco-reset" class="btn btn-ghost">🔄 Baştan Başla</button>
       </div>
+    </main>
+
+    <!-- HIZLI ÖZET & EZBER KARTLARI EKRANI -->
+    <main id="screen-study" class="screen hidden">
+      <div class="study-header-row">
+        <span class="section-title" style="margin:0">Sınavda Çıkacak Kilit Bilgiler</span>
+        <label class="mini-toggle">
+          <input type="checkbox" id="chk-blur-mode" />
+          <span>Ezber Modu (Tıkla Aç)</span>
+        </label>
+      </div>
+      <div id="study-cards" class="study-cards"></div>
     </main>
   </div>
 
