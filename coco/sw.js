@@ -1,11 +1,11 @@
-const CACHE_NAME = "coco-offline-v21";
+const CACHE_NAME = "coco-offline-v22";
 const ASSETS = [
   "/coco",
   "/coco/",
   "/coco/index.html",
-  "/coco/style.css?v=21",
-  "/coco/questions.js?v=21",
-  "/coco/app.js?v=21",
+  "/coco/style.css?v=22",
+  "/coco/questions.js?v=22",
+  "/coco/app.js?v=22",
   "/coco/manifest.json",
   "/coco/icon.svg",
   "/coco/icon-192.png",

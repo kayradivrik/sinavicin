@@ -606,10 +606,38 @@ body {
 }
 
 /* Cisco CLI Practice */
+.cisco-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mode-pill {
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mode-pill.active {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  color: var(--text);
+}
+
 .cisco-tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
+}
+
+.cisco-tab.done {
+  border-color: rgba(34, 197, 94, 0.55);
 }
 
 .cisco-tab {

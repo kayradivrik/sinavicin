@@ -9,10 +9,11 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (!parsed.bookmarks) parsed.bookmarks = [];
+        if (!parsed.doneLabs) parsed.doneLabs = [];
         return parsed;
       }
     } catch {}
-    return { theme: "dark", solvedIds: [], wrongIds: [], bookmarks: [] };
+    return { theme: "dark", solvedIds: [], wrongIds: [], bookmarks: [], doneLabs: [] };
   }
   function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
@@ -980,6 +981,232 @@
           reply: "Destination filename [startup-config]? \nBuilding configuration...\n[OK]"
         }
       ]
+    },
+    {
+      id: "ospf",
+      title: "7. OSPF",
+      device: "R1 CLI — Blok 2: OSPF (Area 0 · Harf: O · AD: 110)",
+      boot: "Cisco IOS Software, C1900 Software — Hostname: R1\nGig0/0: 192.168.5.1/24 (up) | Se0/1/0: 10.1.1.1/30 (up)",
+      infoTitle: "Blok 2 · OSPF (Link-State · Harf: O · AD: 110)",
+      infoText: "Açık standart Link-State protokolüdür (Dijkstra SPF). Metrik olarak maliyet (Cost / bant genişliği) kullanır. Tek alanlı ağlarda mutlaka 'area 0' yazılır!",
+      steps: [
+        {
+          prompt: "R1>",
+          task: "Adım 1/9: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 2/9: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
+          prompt: "R1(config)#",
+          task: "Adım 3/9: Process ID 1 ile OSPF başlat.",
+          hint: "router ospf 1",
+          match: (c) => /^router\s+ospf\s+1$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1(config-router)#",
+          task: "Adım 4/9: 192.168.5.0/24 ağını wildcard (0.0.0.255) ile area 0'a ekle.",
+          hint: "network 192.168.5.0 0.0.0.255 area 0",
+          match: (c) => /^(net|network)\s+192\.168\.5\.0\s+0\.0\.0\.255\s+area\s+0$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1(config-router)#",
+          task: "Adım 5/9: 10.1.1.0/30 ağını wildcard (0.0.0.3) ile area 0'a ekle.",
+          hint: "network 10.1.1.0 0.0.0.3 area 0",
+          match: (c) => /^(net|network)\s+10\.1\.1\.0\s+0\.0\.0\.3\s+area\s+0$/.test(c),
+          reply: "%OSPF-5-ADJCHG: Process 1, Nbr 10.1.1.2 on Serial0/1/0 from LOADING to FULL, Loading Done"
+        },
+        {
+          prompt: "R1(config-router)#",
+          task: "Adım 6/9: Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 7/9: Yönlendirme tablosunda OSPF rotasını (O [110/65]) gör.",
+          hint: "show ip route",
+          match: (c) => /^(sh|show)\s+ip\s+route$/.test(c),
+          reply: "O    192.168.10.0/24 [110/65] via 10.1.1.2, 00:00:10, Serial0/1/0"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 8/9: OSPF komşularını kontrol et (show ip ospf neighbor).",
+          hint: "show ip ospf neighbor",
+          match: (c) => /^(sh|show)\s+ip\s+ospf\s+(nei|neighbor|neighbors)$/.test(c),
+          reply: "Neighbor ID  Pri  State    Dead Time  Address   Interface\n10.1.1.2     0    FULL/ -  00:00:34   10.1.1.2  Serial0/1/0"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 9/9: Ayarları kaydet (wr veya copy run start).",
+          hint: "wr",
+          match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
+          reply: "Building configuration...\n[OK]"
+        }
+      ]
+    },
+    {
+      id: "sec",
+      title: "8. Şifre/Güv",
+      device: "Cisco Switch — Temel Cihaz Güvenliği (Parola & Banner)",
+      boot: "Cisco IOS Software, C2960 Software — Security Lab\nSwitch is ready. (User EXEC Mode)",
+      infoTitle: "Temel Switch/Router Güvenliği",
+      infoText: "enable secret (MD5 şifreli), service password-encryption (açık parolaları gizler), banner motd (uyarı mesajı), line console 0 (fiziksel konsol), line vty 0 4 (uzaktan Telnet/SSH).",
+      steps: [
+        {
+          prompt: "Switch>",
+          task: "Adım 1/11: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 2/11: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 3/11: Ayrıcalıklı moda MD5 şifreli 'cisco' parolası koy.",
+          hint: "enable secret cisco",
+          match: (c) => /^enable\s+secret\s+\S+$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 4/11: Tüm düz metin parolaları şifreleme servisini aç.",
+          hint: "service password-encryption",
+          match: (c) => /^service\s+password-encryption$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 5/11: Giriş uyarı mesajı (banner motd #Yetkisiz Giris Yasak#) ekle.",
+          hint: "banner motd #Yetkisiz Giris Yasak#",
+          match: (c) => /^banner\s+motd\s+\S.+/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 6/11: Fiziksel konsol hattına (line console 0) gir.",
+          hint: "line console 0",
+          match: (c) => /^line\s+(con|console)\s+0$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-line)#",
+          task: "Adım 7/11: Konsol parolasını '1234' yap.",
+          hint: "password 1234",
+          match: (c) => /^(pass|password)\s+\S+$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-line)#",
+          task: "Adım 8/11: Parola sormayı etkinleştir (login).",
+          hint: "login",
+          match: (c) => /^login$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-line)#",
+          task: "Adım 9/11: Uzaktan erişim (Telnet/SSH) hatlarına (line vty 0 4) geç.",
+          hint: "line vty 0 4",
+          match: (c) => /^line\s+vty\s+0\s+(4|15)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-line)#",
+          task: "Adım 10/11: Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 11/11: Ayarları kaydet (wr veya copy run start).",
+          hint: "wr",
+          match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
+          reply: "Building configuration...\n[OK]"
+        }
+      ]
+    },
+    {
+      id: "trunk",
+      title: "9. Trunk",
+      device: "Cisco 2960 Switch — Trunk Port (VLAN Taşıma)",
+      boot: "Cisco IOS Software, C2960 Software — Trunk Lab\nSwitch is ready. (User EXEC Mode)",
+      infoTitle: "Trunk Port Özeti (Switch-to-Switch)",
+      infoText: "Access port tek VLAN taşır (PC bağlantısı). Trunk port ise iki Switch veya Switch-Router arasında birden fazla VLAN'ı (802.1Q etiketleme ile) taşır!",
+      steps: [
+        {
+          prompt: "Switch>",
+          task: "Adım 1/8: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 2/8: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 3/8: Diğer Switch'e bağlı FastEthernet 0/24 portuna gir.",
+          hint: "int fa0/24",
+          match: (c) => /^(int|interface)\s+(fa|fastethernet)\s*0\/24$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 4/8: Portu Trunk moduna al.",
+          hint: "switchport mode trunk",
+          match: (c) => /^(sw|switchport)\s+mode\s+trunk$/.test(c),
+          reply: "%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/24, changed state to up"
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 5/8: Trunk üzerinden VLAN 10,20,30 geçişine izin ver.",
+          hint: "switchport trunk allowed vlan 10,20,30",
+          match: (c) => /^(sw|switchport)\s+trunk\s+allowed\s+vlan\s+10,20,30$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 6/8: Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 7/8: Trunk portlarını doğrula (show interfaces trunk).",
+          hint: "show interfaces trunk",
+          match: (c) => /^(sh|show)\s+(int|interfaces?)\s+trunk$/.test(c),
+          reply: "Port   Mode  Encapsulation  Status    Native vlan\nFa0/24 on    802.1q         trunking  1\nVlans allowed on trunk: 10,20,30"
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 8/8: Ayarları kaydet (wr veya copy run start).",
+          hint: "wr",
+          match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
+          reply: "Building configuration...\n[OK]"
+        }
+      ]
     }
   ];
 
@@ -1059,8 +1286,29 @@
     portsec: ["enable", "conf t", "int fa0/1", "switchport", "mode access", "port-security", "maximum 2", "mac-address sticky", "violation", "shutdown", "restrict", "protect", "end", "wr"],
     static: ["enable", "conf t", "ip route", "192.168.10.0", "255.255.255.0", "10.1.1.2", "show ip route", "exit", "wr"],
     rip: ["enable", "conf t", "router rip", "version 2", "network", "192.168.1.0", "no auto-summary", "show ip route", "end"],
-    eigrp: ["enable", "conf t", "router eigrp 1", "network", "192.168.5.0", "0.0.0.255", "10.1.1.0", "0.0.0.3", "show ip route", "show ip eigrp", "neighbors", "topology", "end", "wr"]
+    eigrp: ["enable", "conf t", "router eigrp 1", "network", "192.168.5.0", "0.0.0.255", "10.1.1.0", "0.0.0.3", "show ip route", "show ip eigrp", "neighbors", "topology", "end", "wr"],
+    ospf: ["enable", "conf t", "router ospf 1", "network", "192.168.5.0", "0.0.0.255", "10.1.1.0", "0.0.0.3", "area 0", "show ip route", "show ip ospf neighbor", "end", "wr"],
+    sec: ["enable", "conf t", "enable secret cisco", "service password-encryption", "banner motd #Yetkisiz Giris Yasak#", "line console 0", "password 1234", "login", "line vty 0 4", "end", "wr"],
+    trunk: ["enable", "conf t", "int fa0/24", "switchport mode trunk", "switchport trunk allowed vlan 10,20,30", "show interfaces trunk", "end", "wr"]
   };
+
+  let ciscoHardMode = false;
+
+  $("btn-cisco-mode-learn").addEventListener("click", () => {
+    ciscoHardMode = false;
+    $("btn-cisco-mode-learn").classList.add("active");
+    $("btn-cisco-mode-hard").classList.remove("active");
+    $("btn-cisco-hint").classList.remove("hidden");
+    renderCiscoChips();
+  });
+
+  $("btn-cisco-mode-hard").addEventListener("click", () => {
+    ciscoHardMode = true;
+    $("btn-cisco-mode-hard").classList.add("active");
+    $("btn-cisco-mode-learn").classList.remove("active");
+    $("btn-cisco-hint").classList.add("hidden");
+    renderCiscoChips();
+  });
 
   function renderCiscoChips() {
     const wrap = $("cisco-chips");
@@ -1070,6 +1318,7 @@
 
     // Senaryo bittiyse tek tıkla sıradaki senaryoya geç butonu göster
     if (activeStepIdx >= lab.steps.length) {
+      wrap.classList.remove("hidden");
       if (activeLabIdx < CISCO_LABS.length - 1) {
         const nextBtn = document.createElement("button");
         nextBtn.type = "button";
@@ -1084,6 +1333,13 @@
       }
       return;
     }
+
+    // Zor Sınav Modunda tuş takımını gizle (tamamen ezberden yaz)
+    if (ciscoHardMode) {
+      wrap.classList.add("hidden");
+      return;
+    }
+    wrap.classList.remove("hidden");
 
     const chips = LAB_CHIPS[lab.id] || [];
     chips.forEach((txt) => {
@@ -1128,8 +1384,9 @@
     tabsEl.innerHTML = "";
     CISCO_LABS.forEach((lab, idx) => {
       const b = document.createElement("button");
-      b.className = "cisco-tab" + (idx === activeLabIdx ? " active" : "");
-      b.textContent = lab.title;
+      const isDone = (saved.doneLabs || []).includes(lab.id);
+      b.className = "cisco-tab" + (idx === activeLabIdx ? " active" : "") + (isDone ? " done" : "");
+      b.textContent = (isDone ? "✓ " : "") + lab.title;
       b.addEventListener("click", () => {
         activeLabIdx = idx;
         renderCiscoTabs();
@@ -1157,6 +1414,11 @@
     const fb = $("cisco-feedback");
     renderCiscoChips();
     if (activeStepIdx >= lab.steps.length) {
+      if (!saved.doneLabs.includes(lab.id)) {
+        saved.doneLabs.push(lab.id);
+        saveState();
+        renderCiscoTabs();
+      }
       $("cisco-task").textContent = "🎉 Bu senaryodaki tüm komutları doğru yazdın!";
       $("cisco-prompt").textContent = "Tamamlandı ✓";
       $("cisco-input").disabled = true;
