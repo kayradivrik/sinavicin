@@ -548,23 +548,58 @@
     {
       id: "eigrp",
       title: "6. EIGRP",
-      device: "Router CLI — Blok 2: EIGRP (9. Hafta)",
-      infoTitle: "Blok 2 · EIGRP (Gelişmiş Distance-Vector)",
-      infoText: "Cisco'nun hibrit/gelişmiş distance-vector protokolüdür. Bant genişliği (bandwidth) ve gecikmeye (delay) bakar; RIP'e göre çok daha hızlı yakınsar (convergence).",
+      device: "R1 CLI — Blok 2: EIGRP + Wildcard + Show Komutları",
+      infoTitle: "Blok 2 · EIGRP (DUAL · Harf: D · Metrik/AD: 90)",
+      infoText: "Cisco'nun gelişmiş distance-vector protokolüdür (bant genişliği + gecikme, hızlı yakınsama). İki Router'da AS numarası aynı olmalı. show ip route'ta 'D' ve 90 görünür. Doğrulama: show ip eigrp neighbors / topology / traffic.",
       steps: [
         {
-          prompt: "Router(config)#",
-          task: "Adım 1/2: AS numarası 10 ile EIGRP başlat.",
-          hint: "router eigrp 10",
-          match: (c) => /^router\s+eigrp\s+10$/.test(c),
-          reply: "% EIGRP 10 başlatıldı."
+          prompt: "R1#",
+          task: "Adım 1/7: Küresel yapılandırma moduna geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line. End with CNTL/Z."
         },
         {
-          prompt: "Router(config-router)#",
-          task: "Adım 2/2: 192.168.1.0 ağını EIGRP'ye ekle.",
-          hint: "network 192.168.1.0",
-          match: (c) => /^(net|network)\s+192\.168\.1\.0$/.test(c),
-          reply: "% 192.168.1.0 ağı EIGRP ile duyuruldu!"
+          prompt: "R1(config)#",
+          task: "Adım 2/7: AS numarası 1 ile EIGRP başlat.",
+          hint: "router eigrp 1",
+          match: (c) => /^router\s+eigrp\s+1$/.test(c),
+          reply: "% EIGRP AS 1 başlatıldı."
+        },
+        {
+          prompt: "R1(config-router)#",
+          task: "Adım 3/7: 192.168.5.0/24 ağını wildcard mask (0.0.0.255) ile duyur.",
+          hint: "network 192.168.5.0 0.0.0.255",
+          match: (c) => /^(net|network)\s+192\.168\.5\.0\s+0\.0\.0\.255$/.test(c),
+          reply: "% 192.168.5.0 0.0.0.255 EIGRP'ye eklendi."
+        },
+        {
+          prompt: "R1(config-router)#",
+          task: "Adım 4/7: Serial 10.1.1.0/30 ağını wildcard mask (0.0.0.3) ile duyur.",
+          hint: "network 10.1.1.0 0.0.0.3",
+          match: (c) => /^(net|network)\s+10\.1\.1\.0\s+0\.0\.0\.3$/.test(c),
+          reply: "%DUAL-5-NBRCHANGE: IP-EIGRP 1: Neighbor 10.1.1.2 (Serial0/1/0) is up: new adjacency"
+        },
+        {
+          prompt: "R1(config-router)#",
+          task: "Adım 5/7: Doğrudan Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 6/7: Yönlendirme tablosunu (D / 90) görüntüle.",
+          hint: "show ip route",
+          match: (c) => /^(sh|show)\s+ip\s+route$/.test(c),
+          reply: "D   192.168.10.0/24 [90/2172416] via 10.1.1.2, Serial0/1/0"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 7/7: EIGRP komşularını kontrol et.",
+          hint: "show ip eigrp neighbors",
+          match: (c) => /^(sh|show)\s+ip\s+eigrp\s+(nei|neighbors)$/.test(c),
+          reply: "IP-EIGRP neighbors for process 1: 10.1.1.2 (Se0/1/0) — UP! Tebrikler."
         }
       ]
     }
@@ -572,6 +607,66 @@
 
   let activeLabIdx = 0;
   let activeStepIdx = 0;
+  let cmdHistory = [];
+  let historyPos = -1;
+
+  function ciscoAutoComplete() {
+    const lab = CISCO_LABS[activeLabIdx];
+    if (activeStepIdx >= lab.steps.length) return;
+    const target = lab.steps[activeStepIdx].hint.split(" (")[0].trim();
+    const inputEl = $("cisco-input");
+    const cur = inputEl.value.trim();
+
+    if (!cur) {
+      // Boşsa ilk kelimeyi tamamla
+      inputEl.value = target.split(" ")[0] + " ";
+      inputEl.focus();
+      return;
+    }
+
+    const curTokens = cur.toLowerCase().split(/\s+/);
+    const targetTokens = target.split(/\s+/);
+    const lastIdx = curTokens.length - 1;
+
+    if (lastIdx < targetTokens.length) {
+      const prefix = curTokens[lastIdx];
+      const expected = targetTokens[lastIdx];
+      if (expected.toLowerCase().startsWith(prefix)) {
+        const completed = targetTokens.slice(0, lastIdx + 1).join(" ");
+        inputEl.value = lastIdx < targetTokens.length - 1 ? completed + " " : completed;
+      } else {
+        // Kullanıcının yazdığı eşleşmiyorsa sonraki beklenen kelimeye kadar tamamla
+        inputEl.value = targetTokens.slice(0, Math.min(curTokens.length, targetTokens.length)).join(" ");
+      }
+    } else {
+      inputEl.value = target;
+    }
+    inputEl.focus();
+  }
+
+  $("btn-cisco-tab").addEventListener("click", () => ciscoAutoComplete());
+
+  $("cisco-input").addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      ciscoAutoComplete();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (cmdHistory.length > 0 && historyPos > 0) {
+        historyPos--;
+        $("cisco-input").value = cmdHistory[historyPos];
+      }
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (historyPos < cmdHistory.length - 1) {
+        historyPos++;
+        $("cisco-input").value = cmdHistory[historyPos];
+      } else {
+        historyPos = cmdHistory.length;
+        $("cisco-input").value = "";
+      }
+    }
+  });
 
   function openCiscoLab() {
     topbarTitle.textContent = "Cisco CLI Pratiği";
@@ -635,6 +730,19 @@
     const fb = $("cisco-feedback");
 
     if (!norm) return;
+
+    // '?' yardım desteği (Cisco CLI gibi)
+    if (norm === "?" || norm.endsWith("?")) {
+      const log = $("cisco-log");
+      log.innerHTML += `<div class="log-line-ok">${st.prompt} ${raw}</div>`;
+      log.innerHTML += `<div class="log-line-sys">  Yardım: ${st.hint}</div>`;
+      log.scrollTop = log.scrollHeight;
+      $("cisco-input").value = raw.replace(/\?$/, "");
+      return;
+    }
+
+    cmdHistory.push(raw);
+    historyPos = cmdHistory.length;
 
     if (st.match(norm)) {
       const log = $("cisco-log");

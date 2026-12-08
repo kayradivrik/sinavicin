@@ -1383,5 +1383,61 @@ const QUESTIONS = [
     ],
     answer: 0,
     exp: "Port önce 'switchport mode access' ile erişim moduna alınır, ardından 'switchport access vlan 30' ile VLAN 30'a atanır."
+  },
+  {
+    id: 125,
+    topic: "cisco",
+    q: "Cisco Router'da 'show ip route' çıktısında EIGRP ile öğrenilen yollar hangi harf ve hangi yönetim mesafesi (AD/metrik) değeri ile gösterilir?",
+    options: [
+      "D harfi ve 90",
+      "R harfi ve 120",
+      "O harfi ve 110",
+      "S harfi ve 1",
+      "E harfi ve 100"
+    ],
+    answer: 0,
+    exp: "EIGRP yönlendirme tablosunda 'D' (DUAL) harfi ile gösterilir ve yönetim mesafesi 90'dır (RIP: R/120, OSPF: O/110, Static: S/1)."
+  },
+  {
+    id: 126,
+    topic: "cisco",
+    q: "255.255.255.252 (/30) alt ağ maskesine sahip 10.1.1.0 ağını EIGRP'ye wildcard mask ile duyurmak için doğru komut hangisidir?",
+    options: [
+      "network 10.1.1.0 0.0.0.3",
+      "network 10.1.1.0 0.0.0.255",
+      "network 10.1.1.0 255.255.255.0",
+      "ip route 10.1.1.0 0.0.0.3",
+      "eigrp network 10.1.1.0 /30"
+    ],
+    answer: 0,
+    exp: "255.255.255.255 - 255.255.255.252 = 0.0.0.3 wildcard maskesi elde edilir."
+  },
+  {
+    id: 127,
+    topic: "cisco",
+    q: "Aşağıdakilerden hangisi EIGRP komşuluklarını, topolojisini veya trafiğini kontrol etmek için kullanılan doğrulama (show) komutlarından biri DEĞİLDİR?",
+    options: [
+      "show ip eigrp neighbors",
+      "show ip eigrp topology",
+      "show ip eigrp traffic",
+      "show ip route",
+      "show mac eigrp vlan"
+    ],
+    answer: 4,
+    exp: "EIGRP için 'show ip eigrp neighbors', 'show ip eigrp topology', 'show ip eigrp traffic' ve 'show ip route' komutları kullanılır."
+  },
+  {
+    id: 128,
+    topic: "cisco",
+    q: "İki Cisco Router arasında EIGRP komşuluğunun (neighbor adjacency) kurulabilmesi için 'router eigrp <sayı>' komutundaki hangi değerin her iki Router'da AYNI olması gerekir?",
+    options: [
+      "Autonomous System (AS) Numarası",
+      "Hostname",
+      "Serial arayüz numarası",
+      "Enable parolası",
+      "Console hat numarası"
+    ],
+    answer: 0,
+    exp: "EIGRP'de komşuluk kurulması için her iki Router'da aynı Autonomous System (AS) numarası (ör. router eigrp 1) kullanılmalıdır."
   }
 ];

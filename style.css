@@ -558,6 +558,17 @@ body {
   font-size: 0.9rem;
 }
 
+.btn-tab {
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
 .btn-send {
   background: #0d9488;
   color: #fff;
