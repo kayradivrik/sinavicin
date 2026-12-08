@@ -266,6 +266,8 @@
     $("explanation-box").classList.add("hidden");
 
     if (isExam) {
+      const answeredCount = Object.keys(session.examAnswers).length;
+      $("quiz-progress-text").textContent = `${session.index + 1} / ${total} (${answeredCount} cevaplı)`;
       $("btn-prev").classList.toggle("hidden", session.index === 0);
       $("btn-next").classList.remove("hidden");
       $("btn-next").textContent =
@@ -285,6 +287,8 @@
     if (session.mode === "exam") {
       session.examAnswers[session.index] = chosenIdx;
       buttons.forEach((b, idx) => b.classList.toggle("selected", idx === chosenIdx));
+      const answeredCount = Object.keys(session.examAnswers).length;
+      $("quiz-progress-text").textContent = `${session.index + 1} / ${session.questions.length} (${answeredCount} cevaplı)`;
       return;
     }
 
@@ -365,8 +369,15 @@
       renderQuestion();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      if (session.mode === "exam") finishExam();
-      else showResult();
+      if (session.mode === "exam") {
+        const blank = session.questions.length - Object.keys(session.examAnswers).length;
+        if (blank > 0 && !confirm(`${blank} adet boş sorun var. Yine de sınavı bitirmek istiyor musun?`)) {
+          return;
+        }
+        finishExam();
+      } else {
+        showResult();
+      }
     }
   });
 
