@@ -1,10 +1,11 @@
-const CACHE_NAME = "guvenlik-sinav-v20";
+const CACHE_NAME = "coco-offline-v21";
 const ASSETS = [
+  "/coco",
   "/coco/",
   "/coco/index.html",
-  "/coco/style.css?v=20",
-  "/coco/questions.js?v=20",
-  "/coco/app.js?v=20",
+  "/coco/style.css?v=21",
+  "/coco/questions.js?v=21",
+  "/coco/app.js?v=21",
   "/coco/manifest.json",
   "/coco/icon.svg",
   "/coco/icon-192.png",
@@ -26,16 +27,29 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Network-First: İnternet varsa her zaman en güncel sürümü çeker, yoksa önbellekten açar
+// Network-First + tam Offline fallback (uçak modunda /coco ve /coco/ sorunsuz açılır)
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (!url.pathname.startsWith("/coco")) return;
+
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        const clone = res.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+        }
         return res;
       })
-      .catch(() => caches.match(e.request))
+      .catch(async () => {
+        const cached = await caches.match(e.request, { ignoreSearch: false });
+        if (cached) return cached;
+        const cachedNoQuery = await caches.match(e.request, { ignoreSearch: true });
+        if (cachedNoQuery) return cachedNoQuery;
+        if (e.request.mode === "navigate") {
+          return caches.match("/coco/index.html");
+        }
+      })
   );
 });

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="/coco/icon-192.png" />
   <link rel="apple-touch-icon" href="/coco/icon-192.png" />
   <title>Güvenlik Ürünleri - Sınav Hazırlık</title>
-  <link rel="stylesheet" href="/coco/style.css?v=20" />
+  <link rel="stylesheet" href="/coco/style.css?v=21" />
 </head>
 <body>
   <div id="pin-gate">
@@ -85,7 +85,13 @@
       <div class="section-title">Konu Seç ve Başla</div>
       <div id="topic-list" class="topic-list"></div>
 
-      <!-- Sıfırla -->
+      <!-- Sıfırla & PWA Offline Durumu -->
+      <button id="btn-install-pwa" class="btn btn-install full-width hidden">
+        📲 Telefona Uygulama Olarak İndir (Offline)
+      </button>
+      <div id="offline-badge" class="offline-badge hidden">
+        ✓ Çevrimdışı (İnternetsiz) Kullanıma Hazır
+      </div>
       <button id="btn-reset" class="btn btn-ghost full-width">İlerlemeyi Sıfırla</button>
     </main>
 
@@ -214,7 +220,7 @@
     </main>
   </div>
 
-  <script src="/coco/questions.js?v=20"></script>
-  <script src="/coco/app.js?v=20"></script>
+  <script src="/coco/questions.js?v=21"></script>
+  <script src="/coco/app.js?v=21"></script>
 </body>
 </html>

@@ -1369,10 +1369,36 @@
     }
   });
 
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/coco/sw.js").catch(() => {});
-    });
+  // ================= PWA YÜKLEME & ÇEVRİMDIŞI (OFFLINE) =================
+  let deferredInstallPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const btn = $("btn-install-pwa");
+    if (btn) btn.classList.remove("hidden");
+  });
+
+  $("btn-install-pwa").addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === "accepted") {
+      $("btn-install-pwa").classList.add("hidden");
+    }
+    deferredInstallPrompt = null;
+  });
+
+  function registerCocoOffline() {
+    if (!("serviceWorker" in navigator)) return;
+    navigator.serviceWorker
+      .register("/coco/sw.js", { scope: "/coco/" })
+      .then((reg) => {
+        if (reg.active || reg.installing || reg.waiting) {
+          const badge = $("offline-badge");
+          if (badge) badge.classList.remove("hidden");
+        }
+      })
+      .catch(() => {});
   }
 
   applyTheme(saved.theme || "dark");
@@ -1385,6 +1411,7 @@
   function unlockApp() {
     $("pin-gate").classList.add("hidden");
     $("app-root").classList.remove("hidden");
+    registerCocoOffline();
     showScreen("home");
   }
 
