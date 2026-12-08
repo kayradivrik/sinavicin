@@ -391,11 +391,28 @@
       pct >= 85 ? "Sınava Hazırsın!" : pct >= 60 ? "Gayet İyi Gidiyor!" : "Yanlışları Tekrar Et!";
 
     const retryBtn = $("btn-result-retry-wrong");
+    const reviewWrap = $("result-review-wrap");
+    const reviewList = $("result-review-list");
+    reviewList.innerHTML = "";
+
     if (session.sessionWrongIds.length > 0) {
       retryBtn.classList.remove("hidden");
       retryBtn.textContent = `🔁 Bu Testteki Yanlışları Tekrar Çöz (${session.sessionWrongIds.length})`;
+      reviewWrap.classList.remove("hidden");
+      const wrongQs = QUESTIONS.filter((q) => session.sessionWrongIds.includes(q.id));
+      wrongQs.forEach((q) => {
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div class="review-q">${q.q}</div>
+          <div class="review-ans">✓ Doğru: ${LETTERS[q.answer]}) ${q.options[q.answer]}</div>
+          <div class="review-exp">${q.exp || ""}</div>
+        `;
+        reviewList.appendChild(div);
+      });
     } else {
       retryBtn.classList.add("hidden");
+      reviewWrap.classList.add("hidden");
     }
 
     showScreen("result");
@@ -1002,15 +1019,26 @@
     }
   ];
 
-  function openStudyMode() {
-    topbarTitle.textContent = "Hızlı Özet & Ezber";
-    showScreen("study");
+  function renderStudyCards(filterText = "") {
+    const q = filterText.trim().toLowerCase();
     const container = $("study-cards");
     container.innerHTML = "";
+
     STUDY_DATA.forEach((sec) => {
+      const matchedItems = q
+        ? sec.items.filter(
+            ([k, v]) =>
+              sec.title.toLowerCase().includes(q) ||
+              k.toLowerCase().includes(q) ||
+              v.toLowerCase().includes(q)
+          )
+        : sec.items;
+
+      if (matchedItems.length === 0) return;
+
       const card = document.createElement("div");
       card.className = "study-card";
-      const listHtml = sec.items
+      const listHtml = matchedItems
         .map(
           ([k, v]) =>
             `<li><b>${k}:</b> <span class="study-val">${v}</span></li>`
@@ -1019,11 +1047,23 @@
       card.innerHTML = `<h3>${sec.title}</h3><ul class="study-list">${listHtml}</ul>`;
       container.appendChild(card);
     });
+
     container.querySelectorAll(".study-val").forEach((el) => {
       el.addEventListener("click", () => el.classList.toggle("revealed"));
     });
     container.classList.toggle("blur-active", $("chk-blur-mode").checked);
   }
+
+  function openStudyMode() {
+    topbarTitle.textContent = "Hızlı Özet & Ezber";
+    showScreen("study");
+    $("study-search").value = "";
+    renderStudyCards("");
+  }
+
+  $("study-search").addEventListener("input", (e) => {
+    renderStudyCards(e.target.value);
+  });
 
   $("chk-blur-mode").addEventListener("change", (e) => {
     const container = $("study-cards");

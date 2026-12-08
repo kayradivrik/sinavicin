@@ -795,6 +795,51 @@ body {
   gap: 12px;
 }
 
+.study-search {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  box-shadow: var(--shadow);
+}
+
+.study-search:focus {
+  border-color: #8b5cf6;
+}
+
+.result-review-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.result-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.review-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--bad);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.review-q { font-weight: 700; }
+.review-ans { color: var(--ok); font-weight: 700; }
+.review-exp { color: var(--muted); font-size: 0.82rem; }
+
 .study-card {
   background: var(--surface);
   border: 1px solid var(--border);

@@ -147,6 +147,11 @@
       <button id="btn-result-home" class="btn btn-ghost full-width">
         🏠 Ana Sayfaya Dön
       </button>
+
+      <div id="result-review-wrap" class="result-review-wrap hidden">
+        <div class="section-title">Yanlış / Boş Soruların Cevapları</div>
+        <div id="result-review-list" class="result-review-list"></div>
+      </div>
     </main>
 
     <!-- CISCO KOMUT PRATİĞİ EKRANI -->
@@ -196,6 +201,12 @@
           <span>Ezber Modu (Tıkla Aç)</span>
         </label>
       </div>
+      <input
+        type="search"
+        id="study-search"
+        class="study-search"
+        placeholder="🔍 Konu, komut veya terim ara (ör. EIGRP, Snort, 30 gün)..."
+      />
       <div id="study-cards" class="study-cards"></div>
     </main>
   </div>
