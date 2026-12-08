@@ -371,43 +371,57 @@
       id: "vlan",
       title: "1. VLAN",
       device: "Switch CLI — Blok 1: VLAN Oluşturma & Port Atama",
-      infoTitle: "Blok 1 · VLAN Özeti",
-      infoText: "Switch'te önce VLAN oluşturulur ve isim verilir; sonra ilgili porta girilip access moduna alınır ve VLAN atanır.",
+      infoTitle: "Blok 1 · VLAN Özeti & Ping Kuralı",
+      infoText: "VLAN fiziksel ağı mantıksal bölümlere ayırır. Aynı VLAN'daki PC'ler (ör. VLAN10: PC0-PC1) ping atabilir; farklı VLAN'dakiler (VLAN10 -> VLAN20) Router olmadan ping atamaz!",
       steps: [
         {
+          prompt: "Switch#",
+          task: "Adım 1/7: Küresel yapılandırma moduna geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "% Yapılandırma moduna geçildi."
+        },
+        {
           prompt: "Switch(config)#",
-          task: "Adım 1/5: VLAN 10 oluştur.",
+          task: "Adım 2/7: Switch adını 'SWITCH' yap.",
+          hint: "hostname SWITCH",
+          match: (c) => /^hostname\s+switch$/.test(c),
+          reply: "% Cihaz adı SWITCH olarak değiştirildi."
+        },
+        {
+          prompt: "SWITCH(config)#",
+          task: "Adım 3/7: VLAN 10 oluştur.",
           hint: "vlan 10",
           match: (c) => /^vlan\s+10$/.test(c),
           reply: "% VLAN 10 oluşturuldu."
         },
         {
-          prompt: "Switch(config-vlan)#",
-          task: "Adım 2/5: VLAN 10'a 'MUHASEBE' adını ver.",
-          hint: "name MUHASEBE",
+          prompt: "SWITCH(config-vlan)#",
+          task: "Adım 4/7: VLAN 10'a 'VLAN10' adını ver.",
+          hint: "name VLAN10",
           match: (c) => /^name\s+\S+$/.test(c),
           reply: "% VLAN adı atandı."
         },
         {
-          prompt: "Switch(config-vlan)#",
-          task: "Adım 3/5: FastEthernet 0/1 arayüzüne gir.",
-          hint: "int fa0/1",
+          prompt: "SWITCH(config-vlan)#",
+          task: "Adım 5/7: FastEthernet 0/1 arayüzüne gir.",
+          hint: "interface fastethernet 0/1 (veya int fa0/1)",
           match: (c) => /^(int|interface)\s+(fa|fastethernet)\s*0\/1$/.test(c),
           reply: "% FastEthernet0/1 arayüzüne geçildi."
         },
         {
-          prompt: "Switch(config-if)#",
-          task: "Adım 4/5: Portu erişim (access) moduna al.",
+          prompt: "SWITCH(config-if)#",
+          task: "Adım 6/7: Portu erişim (access) moduna al.",
           hint: "switchport mode access",
           match: (c) => /^(sw|switchport)\s+mode\s+(acc|access)$/.test(c),
           reply: "% Port access moduna alındı."
         },
         {
-          prompt: "Switch(config-if)#",
-          task: "Adım 5/5: Portu VLAN 10'a ata.",
+          prompt: "SWITCH(config-if)#",
+          task: "Adım 7/7: Portu VLAN 10'a ata.",
           hint: "switchport access vlan 10",
           match: (c) => /^(sw|switchport)\s+(acc|access)\s+vlan\s+10$/.test(c),
-          reply: "% Fa0/1 portu VLAN 10'a atandı! Tebrikler."
+          reply: "% Fa0/1 VLAN 10'a atandı! Aynı VLAN'dakiler ping atabilir, farklı VLAN'dakiler atamaz."
         }
       ]
     },

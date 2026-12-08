@@ -1327,5 +1327,61 @@ const QUESTIONS = [
     options: ["protect", "restrict", "shutdown", "block", "drop"],
     answer: 2,
     exp: "Port-security ihlal modları protect, restrict ve shutdown'dır; varsayılan olan 'shutdown' ihlal anında portu kapatır."
+  },
+  {
+    id: 121,
+    topic: "cisco",
+    q: "VLAN (Sanal LAN) yapısının temel kullanım amacı aşağıdakilerden hangisidir?",
+    options: [
+      "Fiziksel ağ topolojilerini mantıksal ağ bölümlerine ayırarak performansı ve ağ yönetimini artırmak",
+      "Kablosuz ağ sinyallerini güçlendirmek",
+      "İnternet hızını iki katına çıkarmak",
+      "Tüm bilgisayarlara otomatik olarak aynı IP adresini vermek",
+      "Switch üzerindeki tüm portları tek bir çarpışma alanında toplamak"
+    ],
+    answer: 0,
+    exp: "VLAN, fiziksel ağları mantıksal gruplara (ör. farklı katlardaki finans departmanları) ayırarak daha iyi performans, yönetim ve trafik kısıtlaması sağlar."
+  },
+  {
+    id: 122,
+    topic: "cisco",
+    q: "Bir Cisco Switch üzerinde PC0 (Fa0/1) ve PC1 (Fa0/2) VLAN 10'a, PC2 (Fa0/3) ise VLAN 20'ye atanmıştır. Router olmadan yapılan ping testlerinin sonucu ne olur?",
+    options: [
+      "PC0'dan PC1'e ping başarılı, PC0'dan PC2'ye ping başarısız olur.",
+      "PC0'dan PC2'ye ping başarılı, PC0'dan PC1'e ping başarısız olur.",
+      "Her iki ping testi de başarılı olur.",
+      "Her iki ping testi de başarısız olur.",
+      "Sadece PC2 diğer bilgisayarlara ping atabilir."
+    ],
+    answer: 0,
+    exp: "Aynı VLAN'a (VLAN 10) üye PC0 ve PC1 haberleşebilir; farklı VLAN'lardaki (VLAN 10 ve VLAN 20) cihazlar arasında ping başarısız olur."
+  },
+  {
+    id: 123,
+    topic: "cisco",
+    q: "Cisco Switch üzerinde VLAN 20 oluşturup adını 'VLAN20' yapmak için doğru komut sırası hangisidir?",
+    options: [
+      "conf t -> vlan 20 -> name VLAN20 -> exit",
+      "enable -> name VLAN20 -> vlan 20 -> end",
+      "int vlan 20 -> switchport name VLAN20",
+      "create vlan 20 -> set name VLAN20",
+      "switchport vlan 20 -> hostname VLAN20"
+    ],
+    answer: 0,
+    exp: "Küresel yapılandırma modunda (conf t) sırasıyla 'vlan 20', 'name VLAN20' ve 'exit' komutları uygulanır."
+  },
+  {
+    id: 124,
+    topic: "cisco",
+    q: "Cisco Switch'te Fa0/5 portunu VLAN 30'a üye yapmak için 'interface fastethernet 0/5' komutundan sonra hangi iki komut yazılmalıdır?",
+    options: [
+      "switchport mode access -> switchport access vlan 30",
+      "switchport mode trunk -> vlan 30",
+      "ip address vlan 30 -> no shutdown",
+      "name VLAN30 -> exit",
+      "switchport port-security -> vlan 30"
+    ],
+    answer: 0,
+    exp: "Port önce 'switchport mode access' ile erişim moduna alınır, ardından 'switchport access vlan 30' ile VLAN 30'a atanır."
   }
 ];
