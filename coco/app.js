@@ -1024,6 +1024,12 @@
 
   $("btn-cisco-tab").addEventListener("click", () => ciscoAutoComplete());
 
+  $("cisco-input").addEventListener("focus", () => {
+    setTimeout(() => {
+      $("cisco-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 250);
+  });
+
   $("cisco-input").addEventListener("keydown", (e) => {
     if (e.key === "Tab") {
       e.preventDefault();
@@ -1046,10 +1052,50 @@
     }
   });
 
+  const CISCO_QUICK_CHIPS = [
+    "enable",
+    "conf t",
+    "int ",
+    "switchport ",
+    "ip address ",
+    "no shutdown",
+    "ip route ",
+    "router ",
+    "network ",
+    "show ip route",
+    "do sh ip int br",
+    "exit",
+    "end",
+    "wr",
+    "255.255.255.0",
+    "?"
+  ];
+
+  function renderCiscoChips() {
+    const wrap = $("cisco-chips");
+    if (!wrap || wrap.childElementCount > 0) return;
+    CISCO_QUICK_CHIPS.forEach((txt) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cisco-chip";
+      b.textContent = txt.trim();
+      b.addEventListener("click", () => {
+        const inp = $("cisco-input");
+        if (inp.disabled) return;
+        const cur = inp.value;
+        const needsSpace = cur.length > 0 && !cur.endsWith(" ");
+        inp.value = cur + (needsSpace ? " " : "") + txt;
+        inp.focus();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
   function openCiscoLab() {
     topbarTitle.textContent = "Cisco CLI Pratiği";
     showScreen("cisco");
     renderCiscoTabs();
+    renderCiscoChips();
     loadCiscoLab(activeLabIdx);
   }
 
@@ -1105,7 +1151,11 @@
     if (activeStepIdx >= lab.steps.length) return;
     const st = lab.steps[activeStepIdx];
     const raw = $("cisco-input").value.trim();
-    const norm = raw.toLowerCase().replace(/\s+/g, " ");
+    // iOS akıllı tire (– —) karakterlerini normal tireye (-) çevir
+    const norm = raw
+      .replace(/[–—]/g, "-")
+      .toLowerCase()
+      .replace(/\s+/g, " ");
     const fb = $("cisco-feedback");
 
     if (!norm) return;

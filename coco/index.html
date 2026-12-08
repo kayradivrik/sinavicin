@@ -175,14 +175,17 @@
             type="text"
             id="cisco-input"
             class="terminal-input"
-            placeholder="Komutu yaz (Tab ile tamamla, ? ile yardım)..."
-            autocapitalize="none"
+            placeholder="Komutu yaz veya Tab'a bas..."
+            autocomplete="off"
+            autocapitalize="off"
             autocorrect="off"
             spellcheck="false"
+            enterkeyhint="send"
           />
           <button type="button" id="btn-cisco-tab" class="btn-tab" title="Tab ile Otomatik Tamamla">Tab</button>
           <button type="submit" class="btn-send">↵</button>
         </form>
+        <div class="cisco-chips" id="cisco-chips"></div>
         <div class="terminal-feedback hidden" id="cisco-feedback"></div>
       </div>
 
