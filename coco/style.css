@@ -732,52 +732,68 @@ body {
   background: #1e293b;
   color: #38bdf8;
   border: 1px solid #334155;
-  border-radius: 9px;
-  padding: 7px 10px;
-  font-weight: 700;
-  font-size: 0.76rem;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-weight: 800;
+  font-size: 0.8rem;
   cursor: pointer;
+  min-height: 40px;
 }
 
 .btn-send {
   background: linear-gradient(135deg, #14b8a6, #0d9488);
   color: #fff;
   border: none;
-  border-radius: 9px;
-  padding: 7px 13px;
+  border-radius: 10px;
+  padding: 9px 15px;
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 1rem;
   cursor: pointer;
+  min-height: 40px;
 }
 
 .cisco-chips {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
-  padding: 8px 10px;
+  padding: 10px;
   background: #0d1424;
   border-top: 1px solid #1e293b;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
 }
 
-.cisco-chips::-webkit-scrollbar { display: none; }
-
 .cisco-chip {
-  flex: 0 0 auto;
   background: #1e293b;
   color: #e2e8f0;
   border: 1px solid #334155;
-  border-radius: 8px;
-  padding: 6px 10px;
+  border-radius: 9px;
+  padding: 7px 10px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  user-select: none;
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.cisco-chip.chip-del {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+.cisco-chip.chip-next {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: transparent;
+  color: #fff;
+  width: 100%;
+  padding: 11px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9rem;
 }
 
 .cisco-chip:active {
+  transform: scale(0.94);
   background: #0d9488;
   border-color: #14b8a6;
   color: #fff;

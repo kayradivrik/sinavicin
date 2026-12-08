@@ -1,10 +1,10 @@
-const CACHE_NAME = "guvenlik-sinav-v19";
+const CACHE_NAME = "guvenlik-sinav-v20";
 const ASSETS = [
   "/coco/",
   "/coco/index.html",
-  "/coco/style.css?v=19",
-  "/coco/questions.js?v=19",
-  "/coco/app.js?v=19",
+  "/coco/style.css?v=20",
+  "/coco/questions.js?v=20",
+  "/coco/app.js?v=20",
   "/coco/manifest.json",
   "/coco/icon.svg",
   "/coco/icon-192.png",

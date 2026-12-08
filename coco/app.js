@@ -1052,50 +1052,74 @@
     }
   });
 
-  const CISCO_QUICK_CHIPS = [
-    "enable",
-    "conf t",
-    "int ",
-    "switchport ",
-    "ip address ",
-    "no shutdown",
-    "ip route ",
-    "router ",
-    "network ",
-    "show ip route",
-    "do sh ip int br",
-    "exit",
-    "end",
-    "wr",
-    "255.255.255.0",
-    "?"
-  ];
+  // Her senaryo için o senaryoya özel akıllı mobil tuş takımı (karışık + öğretici)
+  const LAB_CHIPS = {
+    vlan: ["enable", "conf t", "hostname", "SWITCH", "vlan", "10", "name", "VLAN10", "int fa0/1", "switchport", "mode", "access", "show vlan brief", "exit", "end"],
+    router: ["enable", "conf t", "hostname", "R1", "int g0/0", "int se0/1/0", "ip address", "192.168.5.1", "255.255.255.0", "10.1.1.1", "255.255.255.252", "no shutdown", "do sh ip int br", "exit"],
+    portsec: ["enable", "conf t", "int fa0/1", "switchport", "mode access", "port-security", "maximum 2", "mac-address sticky", "violation", "shutdown", "restrict", "protect", "end", "wr"],
+    static: ["enable", "conf t", "ip route", "192.168.10.0", "255.255.255.0", "10.1.1.2", "show ip route", "exit", "wr"],
+    rip: ["enable", "conf t", "router rip", "version 2", "network", "192.168.1.0", "no auto-summary", "show ip route", "end"],
+    eigrp: ["enable", "conf t", "router eigrp 1", "network", "192.168.5.0", "0.0.0.255", "10.1.1.0", "0.0.0.3", "show ip route", "show ip eigrp", "neighbors", "topology", "end", "wr"]
+  };
 
   function renderCiscoChips() {
     const wrap = $("cisco-chips");
-    if (!wrap || wrap.childElementCount > 0) return;
-    CISCO_QUICK_CHIPS.forEach((txt) => {
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const lab = CISCO_LABS[activeLabIdx];
+
+    // Senaryo bittiyse tek tıkla sıradaki senaryoya geç butonu göster
+    if (activeStepIdx >= lab.steps.length) {
+      if (activeLabIdx < CISCO_LABS.length - 1) {
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "cisco-chip chip-next";
+        nextBtn.textContent = `Sıradaki Senaryoya Geç: ${CISCO_LABS[activeLabIdx + 1].title} →`;
+        nextBtn.addEventListener("click", () => {
+          activeLabIdx++;
+          renderCiscoTabs();
+          loadCiscoLab(activeLabIdx);
+        });
+        wrap.appendChild(nextBtn);
+      }
+      return;
+    }
+
+    const chips = LAB_CHIPS[lab.id] || [];
+    chips.forEach((txt) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "cisco-chip";
-      b.textContent = txt.trim();
+      b.textContent = txt;
       b.addEventListener("click", () => {
         const inp = $("cisco-input");
         if (inp.disabled) return;
-        const cur = inp.value;
-        const needsSpace = cur.length > 0 && !cur.endsWith(" ");
-        inp.value = cur + (needsSpace ? " " : "") + txt;
+        const cur = inp.value.trim();
+        inp.value = cur ? `${cur} ${txt}` : txt;
         inp.focus();
       });
       wrap.appendChild(b);
     });
+
+    // Tek tıkla son kelimeyi silme tuşu
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "cisco-chip chip-del";
+    delBtn.textContent = "⌫ Sil";
+    delBtn.addEventListener("click", () => {
+      const inp = $("cisco-input");
+      const parts = inp.value.trim().split(/\s+/);
+      parts.pop();
+      inp.value = parts.join(" ");
+      inp.focus();
+    });
+    wrap.appendChild(delBtn);
   }
 
   function openCiscoLab() {
     topbarTitle.textContent = "Cisco CLI Pratiği";
     showScreen("cisco");
     renderCiscoTabs();
-    renderCiscoChips();
     loadCiscoLab(activeLabIdx);
   }
 
@@ -1131,18 +1155,18 @@
   function updateCiscoStep() {
     const lab = CISCO_LABS[activeLabIdx];
     const fb = $("cisco-feedback");
+    renderCiscoChips();
     if (activeStepIdx >= lab.steps.length) {
       $("cisco-task").textContent = "🎉 Bu senaryodaki tüm komutları doğru yazdın!";
       $("cisco-prompt").textContent = "Tamamlandı ✓";
       $("cisco-input").disabled = true;
       fb.className = "terminal-feedback done";
-      fb.textContent = "Harika! Yukarıdan sıradaki sekmeye geçebilirsin.";
+      fb.textContent = "Harika! Aşağıdan sıradaki senaryoya geçebilirsin.";
       return;
     }
     const st = lab.steps[activeStepIdx];
     $("cisco-prompt").textContent = st.prompt;
     $("cisco-task").textContent = st.task;
-    $("cisco-input").focus();
   }
 
   $("cisco-form").addEventListener("submit", (e) => {
