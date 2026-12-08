@@ -1,14 +1,14 @@
-const CACHE_NAME = "guvenlik-sinav-v10";
+const CACHE_NAME = "guvenlik-sinav-v11";
 const ASSETS = [
-  "./",
-  "./index.html",
-  "./style.css",
-  "./questions.js",
-  "./app.js",
-  "./manifest.json",
-  "./icon.svg",
-  "./icon-192.png",
-  "./icon-512.png"
+  "/coco/",
+  "/coco/index.html",
+  "/coco/style.css",
+  "/coco/questions.js",
+  "/coco/app.js",
+  "/coco/manifest.json",
+  "/coco/icon.svg",
+  "/coco/icon-192.png",
+  "/coco/icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
