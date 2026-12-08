@@ -520,137 +520,259 @@
     }
   });
 
-  // ================= CISCO KOMUT PRATİĞİ =================
+  // ================= CISCO KOMUT PRATİĞİ (GERÇEKÇİ IOS CLI) =================
   const CISCO_LABS = [
     {
       id: "vlan",
       title: "1. VLAN",
-      device: "Switch CLI — Blok 1: VLAN Oluşturma & Port Atama",
+      device: "Cisco 2960 Switch — VLAN & Port Atama",
+      boot: "Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M)\nSwitch is ready. (User EXEC Mode)",
       infoTitle: "Blok 1 · VLAN Özeti & Ping Kuralı",
-      infoText: "VLAN fiziksel ağı mantıksal bölümlere ayırır. Aynı VLAN'daki PC'ler (ör. VLAN10: PC0-PC1) ping atabilir; farklı VLAN'dakiler (VLAN10 -> VLAN20) Router olmadan ping atamaz!",
+      infoText: "User EXEC (>) -> Privileged (#) -> Global Config (config)# sırasıyla ilerle. Aynı VLAN'daki PC'ler ping atabilir; farklı VLAN'dakiler Router olmadan ping atamaz!",
       steps: [
         {
+          prompt: "Switch>",
+          task: "Adım 1/11: Kullanıcı modundan (>) Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
           prompt: "Switch#",
-          task: "Adım 1/7: Küresel yapılandırma moduna geç.",
+          task: "Adım 2/11: Küresel Yapılandırma Modu'na geç.",
           hint: "conf t",
           match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
-          reply: "% Yapılandırma moduna geçildi."
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
         },
         {
           prompt: "Switch(config)#",
-          task: "Adım 2/7: Switch adını 'SWITCH' yap.",
+          task: "Adım 3/11: Switch'in adını 'SWITCH' yap.",
           hint: "hostname SWITCH",
-          match: (c) => /^hostname\s+switch$/.test(c),
-          reply: "% Cihaz adı SWITCH olarak değiştirildi."
+          match: (c) => /^(host|hostname)\s+switch$/.test(c),
+          reply: ""
         },
         {
           prompt: "SWITCH(config)#",
-          task: "Adım 3/7: VLAN 10 oluştur.",
+          task: "Adım 4/11: VLAN 10 oluştur.",
           hint: "vlan 10",
           match: (c) => /^vlan\s+10$/.test(c),
-          reply: "% VLAN 10 oluşturuldu."
+          reply: ""
         },
         {
           prompt: "SWITCH(config-vlan)#",
-          task: "Adım 4/7: VLAN 10'a 'VLAN10' adını ver.",
+          task: "Adım 5/11: VLAN 10'un adını 'VLAN10' yap.",
           hint: "name VLAN10",
           match: (c) => /^name\s+\S+$/.test(c),
-          reply: "% VLAN adı atandı."
+          reply: ""
         },
         {
           prompt: "SWITCH(config-vlan)#",
-          task: "Adım 5/7: FastEthernet 0/1 arayüzüne gir.",
-          hint: "interface fastethernet 0/1 (veya int fa0/1)",
+          task: "Adım 6/11: Bir üst moda (config)# çık.",
+          hint: "exit",
+          match: (c) => /^exit$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "SWITCH(config)#",
+          task: "Adım 7/11: FastEthernet 0/1 arayüzüne gir.",
+          hint: "interface fastethernet 0/1",
           match: (c) => /^(int|interface)\s+(fa|fastethernet)\s*0\/1$/.test(c),
-          reply: "% FastEthernet0/1 arayüzüne geçildi."
+          reply: ""
         },
         {
           prompt: "SWITCH(config-if)#",
-          task: "Adım 6/7: Portu erişim (access) moduna al.",
+          task: "Adım 8/11: Portu erişim (access) moduna al.",
           hint: "switchport mode access",
           match: (c) => /^(sw|switchport)\s+mode\s+(acc|access)$/.test(c),
-          reply: "% Port access moduna alındı."
+          reply: ""
         },
         {
           prompt: "SWITCH(config-if)#",
-          task: "Adım 7/7: Portu VLAN 10'a ata.",
+          task: "Adım 9/11: Portu VLAN 10'a üye yap.",
           hint: "switchport access vlan 10",
           match: (c) => /^(sw|switchport)\s+(acc|access)\s+vlan\s+10$/.test(c),
-          reply: "% Fa0/1 VLAN 10'a atandı! Aynı VLAN'dakiler ping atabilir, farklı VLAN'dakiler atamaz."
+          reply: ""
+        },
+        {
+          prompt: "SWITCH(config-if)#",
+          task: "Adım 10/11: Doğrudan Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "SWITCH#",
+          task: "Adım 11/11: VLAN tablosunu doğrula (show vlan brief).",
+          hint: "show vlan brief",
+          match: (c) => /^(sh|show)\s+vlan(\s+(br|brief))?$/.test(c),
+          reply: "VLAN Name        Status    Ports\n---- ----------- --------- -----------------\n1    default     active    Fa0/2, Fa0/3...\n10   VLAN10      active    Fa0/1"
         }
       ]
     },
     {
       id: "router",
       title: "2. Router IP",
-      device: "Router CLI — Blok 1: Arayüz IP & Port Açma",
-      infoTitle: "Blok 1 · Router Arayüzü Özeti",
-      infoText: "Router portları varsayılan olarak kapalıdır (administratively down). IP verdikten sonra 'no shutdown' yazılmazsa port açılmaz!",
+      device: "Cisco 1941 Router (R1) — Gig0/0 & Serial0/1/0",
+      boot: "Cisco IOS Software, C1900 Software (C1900-UNIVERSALK9-M)\nRouter is ready. (User EXEC Mode)",
+      infoTitle: "Blok 1 · Router Arayüzü (R1 Topolojisi)",
+      infoText: "Router portları varsayılan olarak kapalıdır (administratively down). IP verdikten sonra 'no shutdown' yazmadan port açılmaz!",
       steps: [
         {
+          prompt: "Router>",
+          task: "Adım 1/11: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Router#",
+          task: "Adım 2/11: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
           prompt: "Router(config)#",
-          task: "Adım 1/3: GigabitEthernet 0/0 arayüzüne gir.",
-          hint: "int g0/0",
+          task: "Adım 3/11: Router adını 'R1' yap.",
+          hint: "hostname R1",
+          match: (c) => /^(host|hostname)\s+r1$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1(config)#",
+          task: "Adım 4/11: GigabitEthernet 0/0 arayüzüne gir.",
+          hint: "interface gigabitethernet 0/0",
           match: (c) => /^(int|interface)\s+(g|gi|gig|gigabitethernet)\s*0\/0$/.test(c),
-          reply: "% GigabitEthernet0/0 arayüzüne geçildi."
+          reply: ""
         },
         {
-          prompt: "Router(config-if)#",
-          task: "Adım 2/3: IP 192.168.1.1 ve maske 255.255.255.0 ata.",
-          hint: "ip address 192.168.1.1 255.255.255.0",
-          match: (c) => /^ip\s+(add|address)\s+192\.168\.1\.1\s+255\.255\.255\.0$/.test(c),
-          reply: "% IP adresi atandı."
+          prompt: "R1(config-if)#",
+          task: "Adım 5/11: IP 192.168.5.1 ve maske 255.255.255.0 ata.",
+          hint: "ip address 192.168.5.1 255.255.255.0",
+          match: (c) => /^ip\s+(add|address)\s+192\.168\.5\.1\s+255\.255\.255\.0$/.test(c),
+          reply: ""
         },
         {
-          prompt: "Router(config-if)#",
-          task: "Adım 3/3: Kapalı olan portu aktif et (aç).",
+          prompt: "R1(config-if)#",
+          task: "Adım 6/11: GigabitEthernet 0/0 portunu aç.",
           hint: "no shutdown",
           match: (c) => /^no\s+(sh|shut|shutdown)$/.test(c),
-          reply: "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up!"
+          reply: "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up"
+        },
+        {
+          prompt: "R1(config-if)#",
+          task: "Adım 7/11: Arayüzden bir üst moda çık.",
+          hint: "exit",
+          match: (c) => /^exit$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1(config)#",
+          task: "Adım 8/11: Serial 0/1/0 arayüzüne gir.",
+          hint: "interface serial 0/1/0",
+          match: (c) => /^(int|interface)\s+(s|se|ser|serial)\s*0\/1\/0$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1(config-if)#",
+          task: "Adım 9/11: Serial porta IP 10.1.1.1 ve maske 255.255.255.252 (veya .0) ata.",
+          hint: "ip address 10.1.1.1 255.255.255.252",
+          match: (c) => /^ip\s+(add|address)\s+10\.1\.1\.1\s+255\.255\.255\.(252|0)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1(config-if)#",
+          task: "Adım 10/11: Serial 0/1/0 portunu aç.",
+          hint: "no shutdown",
+          match: (c) => /^no\s+(sh|shut|shutdown)$/.test(c),
+          reply: "%LINK-5-CHANGED: Interface Serial0/1/0, changed state to up"
+        },
+        {
+          prompt: "R1(config-if)#",
+          task: "Adım 11/11: Moddan çıkmadan 'do sh ip int br' ile arayüzleri kontrol et.",
+          hint: "do sh ip int br",
+          match: (c) => /^do\s+(sh|show)\s+ip\s+(int|interface)\s+(br|brief)$/.test(c),
+          reply: "Interface          IP-Address   OK? Method Status Protocol\nGigabitEthernet0/0 192.168.5.1  YES manual up     up\nSerial0/1/0        10.1.1.1     YES manual up     up"
         }
       ]
     },
     {
       id: "portsec",
       title: "3. Port Sec",
-      device: "Switch CLI — Blok 1: Port Security",
+      device: "Cisco 2960 Switch — Port Security & Kayıt",
+      boot: "Cisco IOS Software, C2960 Software (C2960-LANBASEK9-M)\nSwitch is ready. (User EXEC Mode)",
       infoTitle: "Blok 1 · Port Security & 3 İhlal Modu",
-      infoText: "Shutdown: Portu kapatır (err-disabled, varsayılan). Restrict: Trafiği keser, log/uyarı üretir. Protect: Trafiği sessizce keser, uyarı vermez.",
+      infoText: "Shutdown: Portu kapatır (err-disabled, varsayılan). Restrict: Trafiği keser + log/uyarı üretir. Protect: Trafiği sessizce keser, uyarı vermez.",
       steps: [
         {
+          prompt: "Switch>",
+          task: "Adım 1/10: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 2/10: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 3/10: FastEthernet 0/1 arayüzüne gir.",
+          hint: "int fa0/1",
+          match: (c) => /^(int|interface)\s+(fa|fastethernet)\s*0\/1$/.test(c),
+          reply: ""
+        },
+        {
           prompt: "Switch(config-if)#",
-          task: "Adım 1/5: Port Security öncesi portu access moduna al.",
+          task: "Adım 4/10: Port Security öncesi portu access moduna al.",
           hint: "switchport mode access",
           match: (c) => /^(sw|switchport)\s+mode\s+(acc|access)$/.test(c),
-          reply: "% Port access modunda."
+          reply: ""
         },
         {
           prompt: "Switch(config-if)#",
-          task: "Adım 2/5: Port Security özelliğini aktif et.",
+          task: "Adım 5/10: Port Security özelliğini aktif et.",
           hint: "switchport port-security",
           match: (c) => /^(sw|switchport)\s+port-security$/.test(c),
-          reply: "% Port Security etkinleştirildi."
+          reply: ""
         },
         {
           prompt: "Switch(config-if)#",
-          task: "Adım 3/5: Maksimum MAC adresi sayısını 2 yap.",
+          task: "Adım 6/10: Maksimum MAC adresi sayısını 2 yap.",
           hint: "switchport port-security maximum 2",
           match: (c) => /^(sw|switchport)\s+port-security\s+(max|maximum)\s+2$/.test(c),
-          reply: "% Maksimum MAC sayısı 2 olarak ayarlandı."
+          reply: ""
         },
         {
           prompt: "Switch(config-if)#",
-          task: "Adım 4/5: Bağlanan MAC adreslerini otomatik öğren (sticky).",
+          task: "Adım 7/10: Bağlanan MAC adreslerini otomatik öğren (sticky).",
           hint: "switchport port-security mac-address sticky",
           match: (c) => /^(sw|switchport)\s+port-security\s+mac-address\s+sticky$/.test(c),
-          reply: "% Sticky MAC öğrenme aktif."
+          reply: ""
         },
         {
           prompt: "Switch(config-if)#",
-          task: "Adım 5/5: İhlal modunu 'shutdown' (veya restrict/protect) yap.",
+          task: "Adım 8/10: İhlal modunu 'shutdown' (veya restrict/protect) yap.",
           hint: "switchport port-security violation shutdown",
           match: (c) => /^(sw|switchport)\s+port-security\s+violation\s+(shutdown|restrict|protect)$/.test(c),
-          reply: "% İhlal modu ayarlandı! Port Security tamam."
+          reply: ""
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 9/10: Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 10/10: Yapılandırmayı NVRAM'e kaydet (copy run start veya wr).",
+          hint: "copy running-config startup-config",
+          match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
+          reply: "Destination filename [startup-config]? \nBuilding configuration...\n[OK]"
         }
       ]
     },
@@ -658,117 +780,204 @@
       id: "static",
       title: "4. Static",
       device: "R1 CLI — Blok 2: Static Routing (10. Hafta)",
+      boot: "Cisco IOS Software, C1900 Software — Hostname: R1\nGig0/0: 192.168.5.1/24 (up) | Se0/1/0: 10.1.1.1/24 (up)",
       infoTitle: "Blok 2 · Static Routing (C / L / S & do komutu)",
-      infoText: "ip route [hedef_ağ] [maske] [next_hop]. show ip route'ta C=Connected, L=Local (/32), S=Static [1/0] görünür. Config modundan çıkmadan show yapmak için başına 'do' eklenir!",
+      infoText: "ip route [hedef_ağ] [maske] [next_hop]. show ip route'ta C=Connected, L=Local (/32), S=Static [1/0] görünür.",
       steps: [
         {
+          prompt: "R1>",
+          task: "Adım 1/7: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 2/7: Önce mevcut yönlendirme tablosunu (C ve L) gör.",
+          hint: "show ip route",
+          match: (c) => /^(sh|show)\s+ip\s+route$/.test(c),
+          reply: "Codes: L - local, C - connected, S - static, R - RIP, D - EIGRP\nC    10.1.1.0/24 is directly connected, Serial0/1/0\nL    10.1.1.1/32 is directly connected, Serial0/1/0\nC    192.168.5.0/24 is directly connected, GigabitEthernet0/0\nL    192.168.5.1/32 is directly connected, GigabitEthernet0/0"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 3/7: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
           prompt: "R1(config)#",
-          task: "Adım 1/3: R1'den 192.168.10.0/24 ağına 10.1.1.2 üzerinden statik rota yaz.",
+          task: "Adım 4/7: 192.168.10.0/24 ağına 10.1.1.2 üzerinden statik rota yaz.",
           hint: "ip route 192.168.10.0 255.255.255.0 10.1.1.2",
           match: (c) => /^ip\s+route\s+192\.168\.10\.0\s+255\.255\.255\.0\s+10\.1\.1\.2$/.test(c),
-          reply: "% S 192.168.10.0/24 [1/0] via 10.1.1.2 eklendi!"
+          reply: ""
         },
         {
           prompt: "R1(config)#",
-          task: "Adım 2/3: Config modundan çıkmadan arayüzleri özetle (do ...).",
-          hint: "do sh ip int br",
-          match: (c) => /^do\s+(sh|show)\s+ip\s+(int|interface)\s+(br|brief)$/.test(c),
-          reply: "Gig0/0 192.168.5.1 up/up | Se0/1/0 10.1.1.1 up/up"
+          task: "Adım 5/7: Ayrıcalıklı Mod'a (#) dön (exit veya end).",
+          hint: "exit",
+          match: (c) => /^(exit|end)$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
         },
         {
-          prompt: "R1(config)#",
-          task: "Adım 3/3: Yönlendirme tablosunu kontrol et (do show ip route).",
-          hint: "do show ip route",
-          match: (c) => /^do\s+(sh|show)\s+ip\s+route$/.test(c),
-          reply: "C 192.168.5.0/24 | L 192.168.5.1/32 | S 192.168.10.0/24 [1/0] via 10.1.1.2"
+          prompt: "R1#",
+          task: "Adım 6/7: Statik rotanın (S [1/0]) eklendiğini doğrula.",
+          hint: "show ip route",
+          match: (c) => /^(sh|show)\s+ip\s+route$/.test(c),
+          reply: "C    10.1.1.0/24 is directly connected, Serial0/1/0\nC    192.168.5.0/24 is directly connected, GigabitEthernet0/0\nS    192.168.10.0/24 [1/0] via 10.1.1.2"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 7/7: Ayarları kalıcı olarak kaydet (copy run start veya wr).",
+          hint: "copy running-config startup-config",
+          match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
+          reply: "Building configuration...\n[OK]"
         }
       ]
     },
     {
       id: "rip",
       title: "5. RIP",
-      device: "Router CLI — Blok 2: RIP Yönlendirme",
-      infoTitle: "Blok 2 · RIP (Distance-Vector)",
+      device: "Router CLI — Blok 2: RIPv2 Yönlendirme",
+      boot: "Cisco IOS Software, C1900 Software — RIPv2 Lab\nRouter is ready. (User EXEC Mode)",
+      infoTitle: "Blok 2 · RIP (Distance-Vector · Harf: R · AD: 120)",
       infoText: "Distance-vector protokolüdür. Metrik olarak hop count (atlama sayısı) kullanır. Maksimum 15 hop destekler (16 ulaşılamazdır).",
       steps: [
         {
+          prompt: "Router>",
+          task: "Adım 1/8: Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Router#",
+          task: "Adım 2/8: Küresel Yapılandırma Modu'na geç.",
+          hint: "conf t",
+          match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
+        },
+        {
           prompt: "Router(config)#",
-          task: "Adım 1/3: RIP yönlendirme protokolünü başlat.",
+          task: "Adım 3/8: RIP yönlendirme protokolünü başlat.",
           hint: "router rip",
           match: (c) => /^router\s+rip$/.test(c),
-          reply: "% RIP yapılandırma moduna geçildi."
+          reply: ""
         },
         {
           prompt: "Router(config-router)#",
-          task: "Adım 2/3: RIP versiyon 2'yi seç.",
+          task: "Adım 4/8: RIP versiyon 2'yi seç.",
           hint: "version 2",
           match: (c) => /^(ver|version)\s+2$/.test(c),
-          reply: "% RIPv2 aktif edildi."
+          reply: ""
         },
         {
           prompt: "Router(config-router)#",
-          task: "Adım 3/3: 192.168.1.0 ağını RIP'e duyur.",
+          task: "Adım 5/8: 192.168.1.0 ağını RIP'e duyur.",
           hint: "network 192.168.1.0",
           match: (c) => /^(net|network)\s+192\.168\.1\.0$/.test(c),
-          reply: "% 192.168.1.0 ağı RIP ile duyuruldu!"
+          reply: ""
+        },
+        {
+          prompt: "Router(config-router)#",
+          task: "Adım 6/8: Otomatik özetlemeyi kapat (no auto-summary).",
+          hint: "no auto-summary",
+          match: (c) => /^no\s+auto(-summary)?$/.test(c),
+          reply: ""
+        },
+        {
+          prompt: "Router(config-router)#",
+          task: "Adım 7/8: Ayrıcalıklı Mod'a (#) dön.",
+          hint: "end",
+          match: (c) => /^end$/.test(c),
+          reply: "%SYS-5-CONFIG_I: Configured from console by console"
+        },
+        {
+          prompt: "Router#",
+          task: "Adım 8/8: RIP rotasını (R [120/1]) görüntüle.",
+          hint: "show ip route",
+          match: (c) => /^(sh|show)\s+ip\s+route$/.test(c),
+          reply: "R    192.168.2.0/24 [120/1] via 10.0.0.2, 00:00:12, Serial0/1/0"
         }
       ]
     },
     {
       id: "eigrp",
       title: "6. EIGRP",
-      device: "R1 CLI — Blok 2: EIGRP + Wildcard + Show Komutları",
+      device: "R1 CLI — Blok 2: EIGRP + Wildcard + Show",
+      boot: "Cisco IOS Software, C1900 Software — Hostname: R1\nGig0/0: 192.168.5.1/24 (up) | Se0/1/0: 10.1.1.1/30 (up)",
       infoTitle: "Blok 2 · EIGRP (DUAL · Harf: D · Metrik/AD: 90)",
-      infoText: "Cisco'nun gelişmiş distance-vector protokolüdür (bant genişliği + gecikme, hızlı yakınsama). İki Router'da AS numarası aynı olmalı. show ip route'ta 'D' ve 90 görünür. Doğrulama: show ip eigrp neighbors / topology / traffic.",
+      infoText: "Cisco'nun gelişmiş distance-vector protokolüdür (bant genişliği + gecikme, hızlı yakınsama). İki Router'da AS numarası aynı olmalı. show ip route'ta 'D' ve 90 görünür.",
       steps: [
         {
+          prompt: "R1>",
+          task: "Adım 1/10: Kullanıcı modundan (>) Ayrıcalıklı Mod'a (#) geç.",
+          hint: "enable",
+          match: (c) => /^(en|ena|enable)$/.test(c),
+          reply: ""
+        },
+        {
           prompt: "R1#",
-          task: "Adım 1/7: Küresel yapılandırma moduna geç.",
+          task: "Adım 2/10: Küresel yapılandırma moduna geç.",
           hint: "conf t",
           match: (c) => /^(conf|configure)\s+(t|terminal)$/.test(c),
-          reply: "Enter configuration commands, one per line. End with CNTL/Z."
+          reply: "Enter configuration commands, one per line.  End with CNTL/Z."
         },
         {
           prompt: "R1(config)#",
-          task: "Adım 2/7: AS numarası 1 ile EIGRP başlat.",
+          task: "Adım 3/10: AS numarası 1 ile EIGRP başlat.",
           hint: "router eigrp 1",
           match: (c) => /^router\s+eigrp\s+1$/.test(c),
-          reply: "% EIGRP AS 1 başlatıldı."
+          reply: ""
         },
         {
           prompt: "R1(config-router)#",
-          task: "Adım 3/7: 192.168.5.0/24 ağını wildcard mask (0.0.0.255) ile duyur.",
+          task: "Adım 4/10: 192.168.5.0/24 ağını wildcard mask (0.0.0.255) ile duyur.",
           hint: "network 192.168.5.0 0.0.0.255",
           match: (c) => /^(net|network)\s+192\.168\.5\.0\s+0\.0\.0\.255$/.test(c),
-          reply: "% 192.168.5.0 0.0.0.255 EIGRP'ye eklendi."
+          reply: ""
         },
         {
           prompt: "R1(config-router)#",
-          task: "Adım 4/7: Serial 10.1.1.0/30 ağını wildcard mask (0.0.0.3) ile duyur.",
+          task: "Adım 5/10: Serial 10.1.1.0/30 ağını wildcard mask (0.0.0.3) ile duyur.",
           hint: "network 10.1.1.0 0.0.0.3",
           match: (c) => /^(net|network)\s+10\.1\.1\.0\s+0\.0\.0\.3$/.test(c),
           reply: "%DUAL-5-NBRCHANGE: IP-EIGRP 1: Neighbor 10.1.1.2 (Serial0/1/0) is up: new adjacency"
         },
         {
           prompt: "R1(config-router)#",
-          task: "Adım 5/7: Doğrudan Ayrıcalıklı Mod'a (#) dön.",
+          task: "Adım 6/10: Doğrudan Ayrıcalıklı Mod'a (#) dön.",
           hint: "end",
           match: (c) => /^end$/.test(c),
           reply: "%SYS-5-CONFIG_I: Configured from console by console"
         },
         {
           prompt: "R1#",
-          task: "Adım 6/7: Yönlendirme tablosunu (D / 90) görüntüle.",
+          task: "Adım 7/10: Yönlendirme tablosunu (D / 90) görüntüle.",
           hint: "show ip route",
           match: (c) => /^(sh|show)\s+ip\s+route$/.test(c),
-          reply: "D   192.168.10.0/24 [90/2172416] via 10.1.1.2, Serial0/1/0"
+          reply: "Codes: L - local, C - connected, S - static, D - EIGRP\nC    10.1.1.0/30 is directly connected, Serial0/1/0\nC    192.168.5.0/24 is directly connected, GigabitEthernet0/0\nD    192.168.10.0/24 [90/2172416] via 10.1.1.2, 00:00:08, Serial0/1/0"
         },
         {
           prompt: "R1#",
-          task: "Adım 7/7: EIGRP komşularını kontrol et.",
+          task: "Adım 8/10: EIGRP komşuluklarını kontrol et.",
           hint: "show ip eigrp neighbors",
           match: (c) => /^(sh|show)\s+ip\s+eigrp\s+(nei|neighbors)$/.test(c),
-          reply: "IP-EIGRP neighbors for process 1: 10.1.1.2 (Se0/1/0) — UP! Tebrikler."
+          reply: "IP-EIGRP neighbors for process 1\nH   Address    Interface   Hold Uptime   SRTT\n0   10.1.1.2   Se0/1/0     12   00:00:15 10"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 9/10: EIGRP topoloji tablosunu incele.",
+          hint: "show ip eigrp topology",
+          match: (c) => /^(sh|show)\s+ip\s+eigrp\s+(top|topology)$/.test(c),
+          reply: "IP-EIGRP Topology Table for AS 1\nP 192.168.10.0/24, 1 successors, FD is 2172416\n        via 10.1.1.2 (2172416/28160), Serial0/1/0"
+        },
+        {
+          prompt: "R1#",
+          task: "Adım 10/10: Yapılandırmayı NVRAM'e kaydet (copy run start veya wr).",
+          hint: "copy running-config startup-config",
+          match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
+          reply: "Destination filename [startup-config]? \nBuilding configuration...\n[OK]"
         }
       ]
     }
@@ -865,7 +1074,8 @@
     activeStepIdx = 0;
     $("cisco-info-card").innerHTML = `<strong>${lab.infoTitle}</strong>${lab.infoText}`;
     $("cisco-term-title").textContent = lab.device;
-    $("cisco-log").innerHTML = `<div class="log-line-sys">--- ${lab.device} ---</div>`;
+    const bootText = lab.boot || `--- ${lab.device} ---`;
+    $("cisco-log").innerHTML = `<div class="log-line-sys">${bootText}</div>`;
     $("cisco-feedback").classList.add("hidden");
     $("cisco-input").disabled = false;
     $("cisco-input").value = "";
@@ -900,11 +1110,18 @@
 
     if (!norm) return;
 
+    const log = $("cisco-log");
+
+    if (norm === "clear" || norm === "cls") {
+      log.innerHTML = `<div class="log-line-sys">${lab.boot || lab.device}</div>`;
+      $("cisco-input").value = "";
+      return;
+    }
+
     // '?' yardım desteği (Cisco CLI gibi)
     if (norm === "?" || norm.endsWith("?")) {
-      const log = $("cisco-log");
-      log.innerHTML += `<div class="log-line-ok">${st.prompt} ${raw}</div>`;
-      log.innerHTML += `<div class="log-line-sys">  Yardım: ${st.hint}</div>`;
+      log.innerHTML += `<div class="log-line-cmd">${st.prompt} ${raw}</div>`;
+      log.innerHTML += `<div class="log-line-out">  Beklenen komut: ${st.hint}</div>`;
       log.scrollTop = log.scrollHeight;
       $("cisco-input").value = raw.replace(/\?$/, "");
       return;
@@ -914,17 +1131,22 @@
     historyPos = cmdHistory.length;
 
     if (st.match(norm)) {
-      const log = $("cisco-log");
       log.innerHTML += `<div class="log-line-ok">${st.prompt} ${raw}</div>`;
-      log.innerHTML += `<div class="log-line-sys">${st.reply}</div>`;
+      if (st.reply) {
+        log.innerHTML += `<div class="log-line-out">${st.reply}</div>`;
+      }
       log.scrollTop = log.scrollHeight;
       $("cisco-input").value = "";
       fb.classList.add("hidden");
       activeStepIdx++;
       updateCiscoStep();
     } else {
+      log.innerHTML += `<div class="log-line-cmd">${st.prompt} ${raw}</div>`;
+      log.innerHTML += `<div class="log-line-err">% Invalid input detected at '^' marker.</div>`;
+      log.scrollTop = log.scrollHeight;
+      $("cisco-input").value = "";
       fb.className = "terminal-feedback err";
-      fb.textContent = `❌ Tam olmadı. Tekrar dene veya 'İpucu Göster'e bas.`;
+      fb.textContent = `❌ Yanlış komut. 'Tab' ile tamamlayabilir veya 'İpucu Göster'e basabilirsin.`;
     }
   });
 
