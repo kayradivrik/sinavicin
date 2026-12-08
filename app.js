@@ -505,16 +505,30 @@
     {
       id: "static",
       title: "4. Static",
-      device: "Router CLI — Blok 2: Static Routing (10. Hafta)",
-      infoTitle: "Blok 2 · Static Routing",
-      infoText: "Yönetici eliyle yazılır: ip route [hedef_ağ] [maske] [next_hop]. Küçük ağlarda kullanılır, ağ değiştiğinde otomatik güncellenmez.",
+      device: "R1 CLI — Blok 2: Static Routing (10. Hafta)",
+      infoTitle: "Blok 2 · Static Routing (C / L / S & do komutu)",
+      infoText: "ip route [hedef_ağ] [maske] [next_hop]. show ip route'ta C=Connected, L=Local (/32), S=Static [1/0] görünür. Config modundan çıkmadan show yapmak için başına 'do' eklenir!",
       steps: [
         {
-          prompt: "Router(config)#",
-          task: "Adım 1/1: 192.168.2.0/24 ağına 10.0.0.2 üzerinden statik rota yaz.",
-          hint: "ip route 192.168.2.0 255.255.255.0 10.0.0.2",
-          match: (c) => /^ip\s+route\s+192\.168\.2\.0\s+255\.255\.255\.0\s+10\.0\.0\.2$/.test(c),
-          reply: "% Statik rota (S) yönlendirme tablosuna eklendi!"
+          prompt: "R1(config)#",
+          task: "Adım 1/3: R1'den 192.168.10.0/24 ağına 10.1.1.2 üzerinden statik rota yaz.",
+          hint: "ip route 192.168.10.0 255.255.255.0 10.1.1.2",
+          match: (c) => /^ip\s+route\s+192\.168\.10\.0\s+255\.255\.255\.0\s+10\.1\.1\.2$/.test(c),
+          reply: "% S 192.168.10.0/24 [1/0] via 10.1.1.2 eklendi!"
+        },
+        {
+          prompt: "R1(config)#",
+          task: "Adım 2/3: Config modundan çıkmadan arayüzleri özetle (do ...).",
+          hint: "do sh ip int br",
+          match: (c) => /^do\s+(sh|show)\s+ip\s+(int|interface)\s+(br|brief)$/.test(c),
+          reply: "Gig0/0 192.168.5.1 up/up | Se0/1/0 10.1.1.1 up/up"
+        },
+        {
+          prompt: "R1(config)#",
+          task: "Adım 3/3: Yönlendirme tablosunu kontrol et (do show ip route).",
+          hint: "do show ip route",
+          match: (c) => /^do\s+(sh|show)\s+ip\s+route$/.test(c),
+          reply: "C 192.168.5.0/24 | L 192.168.5.1/32 | S 192.168.10.0/24 [1/0] via 10.1.1.2"
         }
       ]
     },

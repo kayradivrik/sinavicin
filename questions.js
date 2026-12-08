@@ -1439,5 +1439,41 @@ const QUESTIONS = [
     ],
     answer: 0,
     exp: "EIGRP'de komşuluk kurulması için her iki Router'da aynı Autonomous System (AS) numarası (ör. router eigrp 1) kullanılmalıdır."
+  },
+  {
+    id: 129,
+    topic: "cisco",
+    q: "Cisco Router'da 'show ip route' çıktısında görülen 'C', 'L' ve 'S' kodları sırasıyla ne anlama gelir?",
+    options: [
+      "Connected (Doğrudan bağlı) - Local (Yerel /32 arayüz IP) - Static (Statik rota)",
+      "Cisco - LAN - Switch",
+      "Config - Link - Serial",
+      "Client - Loopback - Subnet",
+      "Core - Line - Server"
+    ],
+    answer: 0,
+    exp: "show ip route çıktısında C = directly connected, L = local (/32 arayüz IP'si), S = static route (statik yönlendirme, [1/0]) anlamına gelir."
+  },
+  {
+    id: 130,
+    topic: "cisco",
+    q: "Cisco CLI'da Genel Yapılandırma Modu'ndayken (R1(config)#) moddan çıkmadan 'show ip interface brief' komutunu çalıştırmak için başına hangi anahtar kelime eklenir?",
+    options: ["run", "do", "exec", "sudo", "show"],
+    answer: 1,
+    exp: "Config modundayken ayrıcalıklı mod komutlarını (show, copy vb.) çalıştırmak için başına 'do' yazılır: 'do sh ip int br'."
+  },
+  {
+    id: 131,
+    topic: "cisco",
+    q: "Cisco CLI'da bir komut yanlış yazıldığında (ör. 'show ip toute') cihazın verdiği standart hata mesajı hangisidir?",
+    options: [
+      "% Invalid input detected at '^' marker.",
+      "404 Command Not Found",
+      "Syntax Error: Line 1",
+      "Access Denied",
+      "Connection Refused"
+    ],
+    answer: 0,
+    exp: "Cisco IOS yanlış yazılan komutun tam yerini '^' işaretiyle göstererek '% Invalid input detected at '^' marker.' uyarısını verir."
   }
 ];
