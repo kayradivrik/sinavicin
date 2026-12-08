@@ -14,26 +14,12 @@
   <link rel="stylesheet" href="/coco/style.css" />
 </head>
 <body>
-  <!-- PIN KİLİT EKRANI -->
-  <div id="pin-gate" class="pin-gate">
-    <div class="pin-card">
-      <div class="pin-icon">🔒</div>
-      <h2>Giriş Kodu</h2>
-      <p class="pin-sub">Devam etmek için 4 haneli şifreyi gir</p>
-      <form id="pin-form" autocomplete="off">
-        <input
-          type="password"
-          id="pin-input"
-          class="pin-input"
-          inputmode="numeric"
-          maxlength="4"
-          placeholder="••••"
-          required
-        />
-        <button type="submit" class="btn btn-primary full-width">Kilidi Aç</button>
-      </form>
-      <p id="pin-err" class="pin-err hidden"></p>
-    </div>
+  <div id="pin-gate">
+    <form id="pin-form" autocomplete="off">
+      <input type="password" id="pin-input" inputmode="numeric" maxlength="4" />
+      <button type="submit">ok</button>
+    </form>
+    <span id="pin-err" class="hidden"></span>
   </div>
 
   <div class="app hidden" id="app-root">
