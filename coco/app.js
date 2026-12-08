@@ -40,6 +40,8 @@
   const screenResult = $("screen-result");
   const screenCisco = $("screen-cisco");
   const screenStudy = $("screen-study");
+  const screenFlash = $("screen-flash");
+  const screenSubnet = $("screen-subnet");
   const homeBtn = $("home-btn");
   const topbarTitle = $("topbar-title");
   const themeToggle = $("theme-toggle");
@@ -71,6 +73,8 @@
     screenResult.classList.toggle("hidden", name !== "result");
     screenCisco.classList.toggle("hidden", name !== "cisco");
     screenStudy.classList.toggle("hidden", name !== "study");
+    if (screenFlash) screenFlash.classList.toggle("hidden", name !== "flash");
+    if (screenSubnet) screenSubnet.classList.toggle("hidden", name !== "subnet");
     homeBtn.classList.toggle("hidden", name === "home");
     if (name === "home") {
       topbarTitle.textContent = "Güvenlik Sınav";
@@ -1275,6 +1279,10 @@
   let historyPos = -1;
 
   function ciscoAutoComplete() {
+    if (window.__ciscoSandboxActive) {
+      if (window.__sandboxTab) window.__sandboxTab();
+      return;
+    }
     const lab = CISCO_LABS[activeLabIdx];
     if (activeStepIdx >= lab.steps.length) return;
     const target = lab.steps[activeStepIdx].hint.split(" (")[0].trim();
@@ -1355,19 +1363,21 @@
   let ciscoHardMode = false;
 
   $("btn-cisco-mode-learn").addEventListener("click", () => {
+    window.__ciscoSandboxActive = false;
     ciscoHardMode = false;
     $("btn-cisco-mode-learn").classList.add("active");
     $("btn-cisco-mode-hard").classList.remove("active");
-    $("btn-cisco-hint").classList.remove("hidden");
-    renderCiscoChips();
+    $("btn-cisco-mode-sandbox").classList.remove("active");
+    window.AppBridge.exitSandboxToLab();
   });
 
   $("btn-cisco-mode-hard").addEventListener("click", () => {
+    window.__ciscoSandboxActive = false;
     ciscoHardMode = true;
     $("btn-cisco-mode-hard").classList.add("active");
     $("btn-cisco-mode-learn").classList.remove("active");
-    $("btn-cisco-hint").classList.add("hidden");
-    renderCiscoChips();
+    $("btn-cisco-mode-sandbox").classList.remove("active");
+    window.AppBridge.exitSandboxToLab();
   });
 
   function renderCiscoChips() {
@@ -1493,6 +1503,7 @@
 
   $("cisco-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    if (window.__ciscoSandboxActive) return;
     const lab = CISCO_LABS[activeLabIdx];
     if (activeStepIdx >= lab.steps.length) return;
     const st = lab.steps[activeStepIdx];
@@ -1556,7 +1567,13 @@
     $("cisco-input").focus();
   });
 
-  $("btn-cisco-reset").addEventListener("click", () => loadCiscoLab(activeLabIdx));
+  $("btn-cisco-reset").addEventListener("click", () => {
+    if (window.__ciscoSandboxActive && window.__resetSandbox) {
+      window.__resetSandbox();
+      return;
+    }
+    loadCiscoLab(activeLabIdx);
+  });
   $("btn-cisco-quiz").addEventListener("click", () => startTopicQuiz("cisco"));
 
   // ================= GÖRSEL ÖĞRENME DİYAGRAMLARI (OFFLINE SVG) =================
@@ -1896,6 +1913,18 @@
   const PIN_HASH = "2026";
   const PIN_KEY = "coco_unlocked_v1";
   let pinFails = 0;
+
+  // Extras modülü için güvenli köprü
+  window.AppBridge = {
+    showScreen,
+    setTitle: (t) => { topbarTitle.textContent = t; },
+    exitSandboxToLab: () => {
+      $("cisco-tabs").classList.remove("hidden");
+      $("btn-cisco-hint").classList.toggle("hidden", ciscoHardMode);
+      loadCiscoLab(activeLabIdx);
+    },
+    isSandbox: () => window.__ciscoSandboxActive === true
+  };
 
   function unlockApp() {
     $("pin-gate").classList.add("hidden");

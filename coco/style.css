@@ -612,6 +612,10 @@ body {
   gap: 8px;
 }
 
+.cisco-mode-bar.three-col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .mode-pill {
   padding: 9px 10px;
   border-radius: 12px;
@@ -929,6 +933,137 @@ body {
   color: var(--muted);
   line-height: 1.45;
 }
+
+/* Flashcard & Subnetting */
+.btn-flash {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(234, 88, 12, 0.45);
+}
+
+.btn-subnet {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #fff;
+  box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+}
+
+.flash-card {
+  min-height: 240px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.2s ease;
+}
+
+.flash-card:active { transform: scale(0.985); }
+.flash-card.flipped { border-color: #f97316; }
+
+.flash-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: #f97316;
+}
+
+.flash-front {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.flash-tap-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.flash-back {
+  width: 100%;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ok);
+  line-height: 1.5;
+  animation: fadeSlide 0.18s ease-out;
+}
+
+.sub-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-cidr-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.sub-cidr-btn {
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.sub-cidr-btn.active {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  border-color: transparent;
+  color: #fff;
+}
+
+.sub-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sub-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sub-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.sub-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.sub-row:last-child { border-bottom: none; padding-bottom: 0; }
+.sub-row b { color: var(--primary); font-family: ui-monospace, Menlo, Consolas, monospace; }
+.sub-formula { font-size: 0.78rem; color: var(--muted); }
 
 .study-search {
   width: 100%;

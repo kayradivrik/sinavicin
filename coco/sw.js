@@ -1,11 +1,12 @@
-const CACHE_NAME = "coco-offline-v24";
+const CACHE_NAME = "coco-offline-v25";
 const ASSETS = [
   "/coco",
   "/coco/",
   "/coco/index.html",
-  "/coco/style.css?v=24",
-  "/coco/questions.js?v=24",
-  "/coco/app.js?v=24",
+  "/coco/style.css?v=25",
+  "/coco/questions.js?v=25",
+  "/coco/app.js?v=25",
+  "/coco/extras.js?v=25",
   "/coco/manifest.json",
   "/coco/icon.svg",
   "/coco/icon-192.png",
@@ -27,7 +28,6 @@ self.addEventListener("activate", (e) => {
   );
 });
 
-// Network-First + tam Offline fallback (uçak modunda /coco ve /coco/ sorunsuz açılır)
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);

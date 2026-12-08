@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" href="/coco/icon-192.png" />
   <link rel="apple-touch-icon" href="/coco/icon-192.png" />
   <title>Güvenlik Ürünleri - Sınav Hazırlık</title>
-  <link rel="stylesheet" href="/coco/style.css?v=24" />
+  <link rel="stylesheet" href="/coco/style.css?v=25" />
 </head>
 <body>
   <div id="pin-gate">
@@ -61,6 +61,15 @@
       <button id="btn-cisco-lab" class="btn btn-cisco full-width">
         ⌨️ Cisco Komut Pratiği (Yazarak Öğren)
       </button>
+
+      <div class="quick-grid">
+        <button id="btn-flash-mode" class="btn btn-flash">
+          🃏 Flashcard (5 Dk)
+        </button>
+        <button id="btn-subnet-mode" class="btn btn-subnet">
+          🧮 Subnet & Wildcard
+        </button>
+      </div>
 
       <button id="btn-retry-wrong" class="btn btn-danger full-width" disabled>
         🔁 Yanlışlarımı Tekrar Et (<span id="wrong-count-badge">0</span>)
@@ -162,9 +171,10 @@
 
     <!-- CISCO KOMUT PRATİĞİ EKRANI -->
     <main id="screen-cisco" class="screen hidden">
-      <div class="cisco-mode-bar">
-        <button id="btn-cisco-mode-learn" class="mode-pill active">🟢 Öğrenme Modu</button>
-        <button id="btn-cisco-mode-hard" class="mode-pill">🔥 Sınav Modu (Tuşsuz)</button>
+      <div class="cisco-mode-bar three-col">
+        <button id="btn-cisco-mode-learn" class="mode-pill active">🟢 Öğrenme</button>
+        <button id="btn-cisco-mode-hard" class="mode-pill">🔥 Sınav</button>
+        <button id="btn-cisco-mode-sandbox" class="mode-pill">🖥️ Serbest</button>
       </div>
 
       <div class="cisco-tabs" id="cisco-tabs"></div>
@@ -228,9 +238,85 @@
       <div id="study-visuals" class="study-visuals"></div>
       <div id="study-cards" class="study-cards"></div>
     </main>
+
+    <!-- SINAV KAPISI FLASHCARD EKRANI -->
+    <main id="screen-flash" class="screen hidden">
+      <div class="quiz-meta">
+        <span id="flash-counter">Kalan: 0 kart</span>
+        <span class="ok">✓ Bilinen: <b id="flash-known">0</b></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="flash-progress"></div>
+      </div>
+
+      <div id="flash-card" class="flash-card" tabindex="0">
+        <div class="flash-badge" id="flash-topic">Konu</div>
+        <div class="flash-front" id="flash-front">Soru</div>
+        <div class="flash-tap-hint" id="flash-tap-hint">👆 Cevabı görmek için karta dokun</div>
+        <div class="flash-back hidden" id="flash-back"></div>
+      </div>
+
+      <div id="flash-actions" class="quick-grid hidden">
+        <button id="btn-flash-again" class="btn btn-danger">✗ Tekrar Sor</button>
+        <button id="btn-flash-know" class="btn btn-install">✓ Biliyorum</button>
+      </div>
+
+      <button id="btn-flash-restart" class="btn btn-ghost full-width">🔄 Kartları Karıştır & Baştan Başla</button>
+    </main>
+
+    <!-- SUBNET & WILDCARD ATÖLYESİ EKRANI -->
+    <main id="screen-subnet" class="screen hidden">
+      <div class="cisco-mode-bar">
+        <button id="btn-sub-learn" class="mode-pill active">📖 Öğren & Hesapla</button>
+        <button id="btn-sub-drill" class="mode-pill">🎯 Pratik Alıştırma</button>
+      </div>
+
+      <!-- Öğrenme & Hesaplayıcı -->
+      <section id="sub-panel-learn" class="sub-panel">
+        <div class="cisco-info-card">
+          <strong>3 Altın Subnetting Kuralı</strong>
+          1) <b>Wildcard Mask</b> = <code>255.255.255.255 - Subnet Mask</code><br />
+          2) <b>Kullanılabilir Host</b> = <code>2^(32 - CIDR) - 2</code><br />
+          3) <b>Blok Boyutu</b> = <code>256 - Son Oktet</code>
+        </div>
+
+        <div class="sub-cidr-chips" id="sub-cidr-chips"></div>
+
+        <div class="sub-input-box">
+          <label for="sub-ip-input">IP / CIDR gir (ör. 192.168.5.70/26):</label>
+          <div class="sub-input-row">
+            <input type="text" id="sub-ip-input" class="study-search" value="192.168.5.70/26" />
+            <button id="btn-sub-calc" class="btn btn-primary">Hesapla</button>
+          </div>
+        </div>
+
+        <div id="sub-calc-result" class="sub-result-card"></div>
+      </section>
+
+      <!-- Pratik Alıştırma -->
+      <section id="sub-panel-drill" class="sub-panel hidden">
+        <div class="quiz-meta">
+          <span>Subnet & Wildcard Pratiği</span>
+          <span class="quiz-score">
+            <span class="ok">✓ <b id="sub-ok">0</b></span>
+            <span class="bad">✗ <b id="sub-bad">0</b></span>
+          </span>
+        </div>
+        <div class="question-card">
+          <p id="sub-q-text" class="question-text"></p>
+        </div>
+        <div id="sub-options" class="options-list"></div>
+        <div id="sub-exp" class="explanation-box hidden">
+          <strong>Çözüm Adımı:</strong>
+          <p id="sub-exp-text"></p>
+        </div>
+        <button id="btn-sub-next" class="btn btn-primary full-width hidden">Yeni Soru →</button>
+      </section>
+    </main>
   </div>
 
-  <script src="/coco/questions.js?v=24"></script>
-  <script src="/coco/app.js?v=24"></script>
+  <script src="/coco/questions.js?v=25"></script>
+  <script src="/coco/app.js?v=25"></script>
+  <script src="/coco/extras.js?v=25"></script>
 </body>
 </html>
