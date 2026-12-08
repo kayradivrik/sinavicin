@@ -770,7 +770,14 @@
         },
         {
           prompt: "Switch#",
-          task: "Adım 10/10: Yapılandırmayı NVRAM'e kaydet (copy run start veya wr).",
+          task: "Adım 10/11: Fa0/1 Port Security detaylarını ve ihlal sayacını gör.",
+          hint: "show port-security interface fa0/1",
+          match: (c) => /^(sh|show)\s+port-security(\s+(int|interface)\s+(fa|fastethernet)\s*0\/1)?$/.test(c),
+          reply: "Port Security : Enabled | Port Status : Secure-up\nViolation Mode : Shutdown | Maximum MAC Addresses : 2\nSecurity Violation Count : 0"
+        },
+        {
+          prompt: "Switch#",
+          task: "Adım 11/11: Yapılandırmayı NVRAM'e kaydet (copy run start veya wr).",
           hint: "copy running-config startup-config",
           match: (c) => /^(wr|write(\s+mem(ory)?)?|copy\s+(run|running-config)\s+(start|startup-config))$/.test(c),
           reply: "Destination filename [startup-config]? \nBuilding configuration...\n[OK]"
@@ -1207,6 +1214,58 @@
           reply: "Building configuration...\n[OK]"
         }
       ]
+    },
+    {
+      id: "pccmd",
+      title: "10. PC & ARP",
+      device: "PC Command Prompt — DHCP, ARP, Ping & NAT Lab (Ekle)",
+      boot: "Packet Tracer PC Command Line 1.0\nEkle Labları: ipconfig, arp -a/-d, ping & Broadcast analizi",
+      infoTitle: "PC Komutları & ARP/NAT Özeti",
+      infoText: "arp -a tabloyu gösterir, arp -d temizler (boşken Hedef MAC: FFFF.FFFF.FFFF broadcast!). ipconfig /renew yeni DHCP IP alır. Router'da MAC değişir, IPv4 değişmez!",
+      steps: [
+        {
+          prompt: "C:\\>",
+          task: "Adım 1/6: PC'nin IP, Maske ve Varsayılan Ağ Geçidini gör.",
+          hint: "ipconfig",
+          match: (c) => /^ipconfig$/.test(c),
+          reply: "IPv4 Address: 192.168.5.126\nSubnet Mask : 255.255.255.0\nDefault Gateway: 192.168.5.1"
+        },
+        {
+          prompt: "C:\\>",
+          task: "Adım 2/6: MAC (Physical) adresi dahil tüm ağ detaylarını gör.",
+          hint: "ipconfig /all",
+          match: (c) => /^ipconfig\s+\/all$/.test(c),
+          reply: "Physical Address: 0060.7036.2849\nDHCP Enabled: Yes | IPv4: 192.168.5.126"
+        },
+        {
+          prompt: "C:\\>",
+          task: "Adım 3/6: DHCP sunucusundan yeni IP adresi iste.",
+          hint: "ipconfig /renew",
+          match: (c) => /^ipconfig\s+\/renew$/.test(c),
+          reply: "DHCP Request OK -> New IPv4 Address: 192.168.5.127"
+        },
+        {
+          prompt: "C:\\>",
+          task: "Adım 4/6: Mevcut ARP (IP-MAC) önbelleğini görüntüle.",
+          hint: "arp -a",
+          match: (c) => /^arp\s+-a$/.test(c),
+          reply: "Internet Address  Physical Address  Type\n192.168.5.1       00D0.BA8E.741A    dynamic"
+        },
+        {
+          prompt: "C:\\>",
+          task: "Adım 5/6: ARP önbelleğini temizle (sonraki ping FFFF.FFFF.FFFF broadcast yollar).",
+          hint: "arp -d",
+          match: (c) => /^arp\s+-d$/.test(c),
+          reply: "ARP cache cleared. (Sonraki istek broadcast ARP gönderecek!)"
+        },
+        {
+          prompt: "C:\\>",
+          task: "Adım 6/6: Varsayılan ağ geçidine (192.168.5.1) ping atıp doğrula.",
+          hint: "ping 192.168.5.1",
+          match: (c) => /^ping\s+192\.168\.5\.1$/.test(c),
+          reply: "Reply from 192.168.5.1: bytes=32 time<1ms TTL=128 (4/4 Received!)"
+        }
+      ]
     }
   ];
 
@@ -1283,13 +1342,14 @@
   const LAB_CHIPS = {
     vlan: ["enable", "conf t", "hostname", "SWITCH", "vlan", "10", "name", "VLAN10", "int fa0/1", "switchport", "mode", "access", "show vlan brief", "exit", "end"],
     router: ["enable", "conf t", "hostname", "R1", "int g0/0", "int se0/1/0", "ip address", "192.168.5.1", "255.255.255.0", "10.1.1.1", "255.255.255.252", "no shutdown", "do sh ip int br", "exit"],
-    portsec: ["enable", "conf t", "int fa0/1", "switchport", "mode access", "port-security", "maximum 2", "mac-address sticky", "violation", "shutdown", "restrict", "protect", "end", "wr"],
+    portsec: ["enable", "conf t", "int fa0/1", "switchport", "mode access", "port-security", "maximum 2", "mac-address sticky", "violation", "shutdown", "show port-security interface fa0/1", "end", "wr"],
     static: ["enable", "conf t", "ip route", "192.168.10.0", "255.255.255.0", "10.1.1.2", "show ip route", "exit", "wr"],
     rip: ["enable", "conf t", "router rip", "version 2", "network", "192.168.1.0", "no auto-summary", "show ip route", "end"],
     eigrp: ["enable", "conf t", "router eigrp 1", "network", "192.168.5.0", "0.0.0.255", "10.1.1.0", "0.0.0.3", "show ip route", "show ip eigrp", "neighbors", "topology", "end", "wr"],
     ospf: ["enable", "conf t", "router ospf 1", "network", "192.168.5.0", "0.0.0.255", "10.1.1.0", "0.0.0.3", "area 0", "show ip route", "show ip ospf neighbor", "end", "wr"],
     sec: ["enable", "conf t", "enable secret cisco", "service password-encryption", "banner motd #Yetkisiz Giris Yasak#", "line console 0", "password 1234", "login", "line vty 0 4", "end", "wr"],
-    trunk: ["enable", "conf t", "int fa0/24", "switchport mode trunk", "switchport trunk allowed vlan 10,20,30", "show interfaces trunk", "end", "wr"]
+    trunk: ["enable", "conf t", "int fa0/24", "switchport mode trunk", "switchport trunk allowed vlan 10,20,30", "show interfaces trunk", "end", "wr"],
+    pccmd: ["ipconfig", "/all", "/renew", "arp", "-a", "-d", "ping", "192.168.5.1"]
   };
 
   let ciscoHardMode = false;

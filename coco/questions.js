@@ -1603,5 +1603,132 @@ const QUESTIONS = [
     ],
     answer: 0,
     exp: "Wildcard maske = 255.255.255.255 - Subnet Mask. 255.255.255.255 - 255.255.255.0 = 0.0.0.255 (/30 için 0.0.0.3)."
+  },
+  // ================= EKLE PACKET TRACER & 13-14. HAFTA SORULARI =================
+  {
+    id: 142,
+    topic: "cisco",
+    q: "Cisco Switch'te bir arayüzü 'switchport mode access' yapmadan doğrudan 'switchport port-security' yazmaya çalışırsanız Switch nasıl bir tepki verir?",
+    options: [
+      "Port Dynamic modda olduğu için uyarı verir ve komutu kabul etmez.",
+      "Portu otomatik olarak Trunk moduna çevirir.",
+      "Switch kendiliğinden yeniden başlar.",
+      "Tüm VLAN'ları siler.",
+      "Hiçbir uyarı vermeden çalıştırır."
+    ],
+    answer: 0,
+    exp: "Port Security için komut sırası önemlidir; port önce 'switchport mode access' yapılmazsa Switch 'Dynamic port' uyarısı verir."
+  },
+  {
+    id: 143,
+    topic: "cisco",
+    q: "Cisco Switch'te Fa0/1 portunun Port Security detaylarını ve İhlal Sayacını (Violation Count) görüntülemek için hangi komut kullanılır?",
+    options: [
+      "show port-security interface fa0/1",
+      "show vlan brief fa0/1",
+      "show ip route fa0/1",
+      "show running-mac fa0/1",
+      "show security log"
+    ],
+    answer: 0,
+    exp: "'show port-security' genel özeti, 'show port-security interface fa0/1' ise ilgili arayüzün ayrıntılarını ve Violation Count değerini gösterir."
+  },
+  {
+    id: 144,
+    topic: "cisco",
+    q: "Bir bilgisayar (PC) uzak bir ağdaki cihaza ping attığında paket Router'dan geçerken MAC ve IPv4 adresleri nasıl değişir?",
+    options: [
+      "MAC adresleri Router'da değişir, kaynak ve hedef IPv4 adresleri değişmez.",
+      "IPv4 adresleri değişir, MAC adresleri hiç değişmez.",
+      "Hem MAC hem IPv4 adresleri her Switch'te değişir.",
+      "Ne MAC ne de IPv4 adresi değişir.",
+      "Sadece hedef IP adresi broadcast olur."
+    ],
+    answer: 0,
+    exp: "Packet Tracer PDU analizine göre uzak ağ iletişiminde paket Router'dan geçerken Katman 2 (MAC) adresleri değişir, ancak Katman 3 (IPv4) adresleri (NAT yoksa) değişmez."
+  },
+  {
+    id: 145,
+    topic: "cisco",
+    q: "Windows/Packet Tracer PC Komut İstemi'nde ARP tablosunu görüntülemek ve ARP önbelleğini temizlemek için kullanılan komut çifti hangisidir?",
+    options: [
+      "arp -a  ve  arp -d",
+      "ipconfig /all  ve  ipconfig /renew",
+      "show arp  ve  clear arp",
+      "ping -a  ve  ping -d",
+      "netstat -a  ve  netstat -d"
+    ],
+    answer: 0,
+    exp: "'arp -a' mevcut ARP kayıtlarını listeler; 'arp -d' ARP önbelleğini temizler."
+  },
+  {
+    id: 146,
+    topic: "cisco",
+    q: "ARP önbelleği boş olan bir bilgisayar başka bir bilgisayara ping attığında ilk gönderilen ARP isteğinin Hedef MAC adresi ne olur?",
+    options: [
+      "FFFF.FFFF.FFFF (Broadcast)",
+      "0000.0000.0000",
+      "127.0.0.1",
+      "255.255.255.0",
+      "Router'ın seri port numarası"
+    ],
+    answer: 0,
+    exp: "ARP önbelleği boşken host hedef MAC adresini bilmediği için tüm yerel ağa FFFF.FFFF.FFFF (broadcast) adresine ARP isteği yollar."
+  },
+  {
+    id: 147,
+    topic: "cisco",
+    q: "Packet Tracer'da bir PC'nin DHCP sunucusundan yeni IP adresi almasını zorlamak için Komut İstemi'nde hangi komut çalıştırılır?",
+    options: [
+      "ipconfig /renew",
+      "arp -d",
+      "ping 127.0.0.1",
+      "show ip dhcp",
+      "tracert /new"
+    ],
+    answer: 0,
+    exp: "'ipconfig /renew' DHCP istemcisinin yeni IP adresi almasını sağlar; 'ipconfig /all' ise MAC ve IP dahil tüm detayları gösterir."
+  },
+  {
+    id: 148,
+    topic: "cisco",
+    q: "Kablosuz bir yönlendiricide NAT (Network Address Translation) mekanizmasının temel görevi nedir?",
+    options: [
+      "İç ağdaki özel IP adreslerini ISP'den alınan genel (WAN) IP adresine çevirerek internete çıkışı sağlamak",
+      "Wi-Fi şifresini WPA2'den WEP'e düşürmek",
+      "ARP yayınlarını tüm internete dağıtmak",
+      "Sadece TV ve internet koaksiyel sinyalini ayırmak",
+      "MAC adreslerini şifrelemek"
+    ],
+    answer: 0,
+    exp: "Özel IP adresleri doğrudan internete çıkamaz; NAT, Outbound PDU'da kaynak özel IP'yi genel WAN IP'ye dönüştürür."
+  },
+  {
+    id: 149,
+    topic: "cisco",
+    q: "Bir PC tarayıcısına 'www.example.com' yazıp Go'ya bastığında gerçekleşen doğru protokol sırası hangisidir?",
+    options: [
+      "Önce DNS isteğiyle web sunucusunun IP'si öğrenilir, ardından HTTP isteği gönderilir ve web içeriği segmentler + ACK ile alınır.",
+      "Önce HTTP isteği gider, sayfa açıldıktan sonra DNS sorgusu yapılır.",
+      "Sadece ICMP (ping) ile web sayfası indirilir.",
+      "Önce TFTP sonra DHCP ile web sayfası açılır.",
+      "Tarayıcı URL'yi doğrudan MAC adresine çevirir."
+    ],
+    answer: 0,
+    exp: "İstemci önce URL'yi IP'ye çözmek için DNS sunucusuna sorar, IP'yi aldıktan sonra HTTP isteği yollar ve gelen parçaları ACK ile onaylar."
+  },
+  {
+    id: 150,
+    topic: "cisco",
+    q: "Büyük bir yerel ağı (LAN) tek bir IP ağı yerine Router kullanarak birden fazla alt ağa bölmenin (yönlendirilmiş ağ) en önemli performans faydası nedir?",
+    options: [
+      "ARP gibi broadcast (yayın) trafiğinin yalnızca ilgili alt ağda sınırlı kalmasını sağlayarak diğer departmanları etkilememesi",
+      "Tüm bilgisayarların aynı MAC adresini kullanmasını sağlaması",
+      "Kabloların uzunluğunu artırması",
+      "DHCP kullanımını tamamen ortadan kaldırması",
+      "Web tarayıcısı olmadan internete girilmesini sağlaması"
+    ],
+    answer: 0,
+    exp: "Router broadcast trafiğini diğer ağlara geçirmez; böylece departmanları farklı IP ağlarına bölmek gereksiz ARP yayınlarını engelleyip performansı artırır."
   }
 ];
