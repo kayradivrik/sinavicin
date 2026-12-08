@@ -843,3 +843,46 @@ body {
   user-select: none;
   cursor: pointer;
 }
+
+/* PIN Gate */
+.pin-gate {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.pin-card {
+  width: 100%;
+  max-width: 340px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 28px 22px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pin-icon { font-size: 2.4rem; }
+.pin-sub { font-size: 0.85rem; color: var(--muted); }
+
+.pin-input {
+  width: 100%;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5em;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  outline: none;
+}
+
+.pin-input:focus { border-color: var(--primary); }
+.pin-err { font-size: 0.84rem; color: var(--bad); font-weight: 600; }

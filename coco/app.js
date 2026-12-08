@@ -1029,5 +1029,40 @@
   }
 
   applyTheme(saved.theme || "dark");
-  showScreen("home");
+
+  // ================= PIN KİLİT SİSTEMİ =================
+  const PIN_HASH = "2026";
+  const PIN_KEY = "coco_unlocked_v1";
+  let pinFails = 0;
+
+  function unlockApp() {
+    $("pin-gate").classList.add("hidden");
+    $("app-root").classList.remove("hidden");
+    showScreen("home");
+  }
+
+  if (localStorage.getItem(PIN_KEY) === "1") {
+    unlockApp();
+  } else {
+    $("pin-input").focus();
+    $("pin-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = $("pin-input").value.trim();
+      if (val === PIN_HASH) {
+        localStorage.setItem(PIN_KEY, "1");
+        unlockApp();
+      } else {
+        pinFails++;
+        $("pin-input").value = "";
+        const err = $("pin-err");
+        err.classList.remove("hidden");
+        if (pinFails >= 3) {
+          err.textContent = "3 hatalı deneme! Yönlendiriliyorsun...";
+          setTimeout(() => { window.location.replace("/"); }, 900);
+        } else {
+          err.textContent = `Hatalı şifre! (${3 - pinFails} hak kaldı)`;
+        }
+      }
+    });
+  }
 })();
