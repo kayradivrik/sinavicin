@@ -32,6 +32,7 @@
   const screenHome = $("screen-home");
   const screenQuiz = $("screen-quiz");
   const screenResult = $("screen-result");
+  const screenCisco = $("screen-cisco");
   const homeBtn = $("home-btn");
   const topbarTitle = $("topbar-title");
   const themeToggle = $("theme-toggle");
@@ -61,6 +62,7 @@
     screenHome.classList.toggle("hidden", name !== "home");
     screenQuiz.classList.toggle("hidden", name !== "quiz");
     screenResult.classList.toggle("hidden", name !== "result");
+    screenCisco.classList.toggle("hidden", name !== "cisco");
     homeBtn.classList.toggle("hidden", name === "home");
     if (name === "home") {
       topbarTitle.textContent = "Güvenlik Sınav";
@@ -342,6 +344,7 @@
   }
 
   $("btn-exam-mode").addEventListener("click", () => startExamMode());
+  $("btn-cisco-lab").addEventListener("click", () => openCiscoLab());
   $("btn-retry-wrong").addEventListener("click", () => startWrongQuiz());
   $("btn-result-retry-wrong").addEventListener("click", () =>
     startWrongQuiz(session.sessionWrongIds)
@@ -361,6 +364,290 @@
       renderHome();
     }
   });
+
+  // ================= CISCO KOMUT PRATİĞİ =================
+  const CISCO_LABS = [
+    {
+      id: "vlan",
+      title: "1. VLAN",
+      device: "Switch CLI — Blok 1: VLAN Oluşturma & Port Atama",
+      infoTitle: "Blok 1 · VLAN Özeti",
+      infoText: "Switch'te önce VLAN oluşturulur ve isim verilir; sonra ilgili porta girilip access moduna alınır ve VLAN atanır.",
+      steps: [
+        {
+          prompt: "Switch(config)#",
+          task: "Adım 1/5: VLAN 10 oluştur.",
+          hint: "vlan 10",
+          match: (c) => /^vlan\s+10$/.test(c),
+          reply: "% VLAN 10 oluşturuldu."
+        },
+        {
+          prompt: "Switch(config-vlan)#",
+          task: "Adım 2/5: VLAN 10'a 'MUHASEBE' adını ver.",
+          hint: "name MUHASEBE",
+          match: (c) => /^name\s+\S+$/.test(c),
+          reply: "% VLAN adı atandı."
+        },
+        {
+          prompt: "Switch(config-vlan)#",
+          task: "Adım 3/5: FastEthernet 0/1 arayüzüne gir.",
+          hint: "int fa0/1",
+          match: (c) => /^(int|interface)\s+(fa|fastethernet)\s*0\/1$/.test(c),
+          reply: "% FastEthernet0/1 arayüzüne geçildi."
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 4/5: Portu erişim (access) moduna al.",
+          hint: "switchport mode access",
+          match: (c) => /^(sw|switchport)\s+mode\s+(acc|access)$/.test(c),
+          reply: "% Port access moduna alındı."
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 5/5: Portu VLAN 10'a ata.",
+          hint: "switchport access vlan 10",
+          match: (c) => /^(sw|switchport)\s+(acc|access)\s+vlan\s+10$/.test(c),
+          reply: "% Fa0/1 portu VLAN 10'a atandı! Tebrikler."
+        }
+      ]
+    },
+    {
+      id: "router",
+      title: "2. Router IP",
+      device: "Router CLI — Blok 1: Arayüz IP & Port Açma",
+      infoTitle: "Blok 1 · Router Arayüzü Özeti",
+      infoText: "Router portları varsayılan olarak kapalıdır (administratively down). IP verdikten sonra 'no shutdown' yazılmazsa port açılmaz!",
+      steps: [
+        {
+          prompt: "Router(config)#",
+          task: "Adım 1/3: GigabitEthernet 0/0 arayüzüne gir.",
+          hint: "int g0/0",
+          match: (c) => /^(int|interface)\s+(g|gi|gig|gigabitethernet)\s*0\/0$/.test(c),
+          reply: "% GigabitEthernet0/0 arayüzüne geçildi."
+        },
+        {
+          prompt: "Router(config-if)#",
+          task: "Adım 2/3: IP 192.168.1.1 ve maske 255.255.255.0 ata.",
+          hint: "ip address 192.168.1.1 255.255.255.0",
+          match: (c) => /^ip\s+(add|address)\s+192\.168\.1\.1\s+255\.255\.255\.0$/.test(c),
+          reply: "% IP adresi atandı."
+        },
+        {
+          prompt: "Router(config-if)#",
+          task: "Adım 3/3: Kapalı olan portu aktif et (aç).",
+          hint: "no shutdown",
+          match: (c) => /^no\s+(sh|shut|shutdown)$/.test(c),
+          reply: "%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up!"
+        }
+      ]
+    },
+    {
+      id: "portsec",
+      title: "3. Port Sec",
+      device: "Switch CLI — Blok 1: Port Security",
+      infoTitle: "Blok 1 · Port Security & 3 İhlal Modu",
+      infoText: "Shutdown: Portu kapatır (err-disabled, varsayılan). Restrict: Trafiği keser, log/uyarı üretir. Protect: Trafiği sessizce keser, uyarı vermez.",
+      steps: [
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 1/5: Port Security öncesi portu access moduna al.",
+          hint: "switchport mode access",
+          match: (c) => /^(sw|switchport)\s+mode\s+(acc|access)$/.test(c),
+          reply: "% Port access modunda."
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 2/5: Port Security özelliğini aktif et.",
+          hint: "switchport port-security",
+          match: (c) => /^(sw|switchport)\s+port-security$/.test(c),
+          reply: "% Port Security etkinleştirildi."
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 3/5: Maksimum MAC adresi sayısını 2 yap.",
+          hint: "switchport port-security maximum 2",
+          match: (c) => /^(sw|switchport)\s+port-security\s+(max|maximum)\s+2$/.test(c),
+          reply: "% Maksimum MAC sayısı 2 olarak ayarlandı."
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 4/5: Bağlanan MAC adreslerini otomatik öğren (sticky).",
+          hint: "switchport port-security mac-address sticky",
+          match: (c) => /^(sw|switchport)\s+port-security\s+mac-address\s+sticky$/.test(c),
+          reply: "% Sticky MAC öğrenme aktif."
+        },
+        {
+          prompt: "Switch(config-if)#",
+          task: "Adım 5/5: İhlal modunu 'shutdown' (veya restrict/protect) yap.",
+          hint: "switchport port-security violation shutdown",
+          match: (c) => /^(sw|switchport)\s+port-security\s+violation\s+(shutdown|restrict|protect)$/.test(c),
+          reply: "% İhlal modu ayarlandı! Port Security tamam."
+        }
+      ]
+    },
+    {
+      id: "static",
+      title: "4. Static",
+      device: "Router CLI — Blok 2: Static Routing (10. Hafta)",
+      infoTitle: "Blok 2 · Static Routing",
+      infoText: "Yönetici eliyle yazılır: ip route [hedef_ağ] [maske] [next_hop]. Küçük ağlarda kullanılır, ağ değiştiğinde otomatik güncellenmez.",
+      steps: [
+        {
+          prompt: "Router(config)#",
+          task: "Adım 1/1: 192.168.2.0/24 ağına 10.0.0.2 üzerinden statik rota yaz.",
+          hint: "ip route 192.168.2.0 255.255.255.0 10.0.0.2",
+          match: (c) => /^ip\s+route\s+192\.168\.2\.0\s+255\.255\.255\.0\s+10\.0\.0\.2$/.test(c),
+          reply: "% Statik rota (S) yönlendirme tablosuna eklendi!"
+        }
+      ]
+    },
+    {
+      id: "rip",
+      title: "5. RIP",
+      device: "Router CLI — Blok 2: RIP Yönlendirme",
+      infoTitle: "Blok 2 · RIP (Distance-Vector)",
+      infoText: "Distance-vector protokolüdür. Metrik olarak hop count (atlama sayısı) kullanır. Maksimum 15 hop destekler (16 ulaşılamazdır).",
+      steps: [
+        {
+          prompt: "Router(config)#",
+          task: "Adım 1/3: RIP yönlendirme protokolünü başlat.",
+          hint: "router rip",
+          match: (c) => /^router\s+rip$/.test(c),
+          reply: "% RIP yapılandırma moduna geçildi."
+        },
+        {
+          prompt: "Router(config-router)#",
+          task: "Adım 2/3: RIP versiyon 2'yi seç.",
+          hint: "version 2",
+          match: (c) => /^(ver|version)\s+2$/.test(c),
+          reply: "% RIPv2 aktif edildi."
+        },
+        {
+          prompt: "Router(config-router)#",
+          task: "Adım 3/3: 192.168.1.0 ağını RIP'e duyur.",
+          hint: "network 192.168.1.0",
+          match: (c) => /^(net|network)\s+192\.168\.1\.0$/.test(c),
+          reply: "% 192.168.1.0 ağı RIP ile duyuruldu!"
+        }
+      ]
+    },
+    {
+      id: "eigrp",
+      title: "6. EIGRP",
+      device: "Router CLI — Blok 2: EIGRP (9. Hafta)",
+      infoTitle: "Blok 2 · EIGRP (Gelişmiş Distance-Vector)",
+      infoText: "Cisco'nun hibrit/gelişmiş distance-vector protokolüdür. Bant genişliği (bandwidth) ve gecikmeye (delay) bakar; RIP'e göre çok daha hızlı yakınsar (convergence).",
+      steps: [
+        {
+          prompt: "Router(config)#",
+          task: "Adım 1/2: AS numarası 10 ile EIGRP başlat.",
+          hint: "router eigrp 10",
+          match: (c) => /^router\s+eigrp\s+10$/.test(c),
+          reply: "% EIGRP 10 başlatıldı."
+        },
+        {
+          prompt: "Router(config-router)#",
+          task: "Adım 2/2: 192.168.1.0 ağını EIGRP'ye ekle.",
+          hint: "network 192.168.1.0",
+          match: (c) => /^(net|network)\s+192\.168\.1\.0$/.test(c),
+          reply: "% 192.168.1.0 ağı EIGRP ile duyuruldu!"
+        }
+      ]
+    }
+  ];
+
+  let activeLabIdx = 0;
+  let activeStepIdx = 0;
+
+  function openCiscoLab() {
+    topbarTitle.textContent = "Cisco CLI Pratiği";
+    showScreen("cisco");
+    renderCiscoTabs();
+    loadCiscoLab(activeLabIdx);
+  }
+
+  function renderCiscoTabs() {
+    const tabsEl = $("cisco-tabs");
+    tabsEl.innerHTML = "";
+    CISCO_LABS.forEach((lab, idx) => {
+      const b = document.createElement("button");
+      b.className = "cisco-tab" + (idx === activeLabIdx ? " active" : "");
+      b.textContent = lab.title;
+      b.addEventListener("click", () => {
+        activeLabIdx = idx;
+        renderCiscoTabs();
+        loadCiscoLab(idx);
+      });
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function loadCiscoLab(idx) {
+    const lab = CISCO_LABS[idx];
+    activeStepIdx = 0;
+    $("cisco-info-card").innerHTML = `<strong>${lab.infoTitle}</strong>${lab.infoText}`;
+    $("cisco-term-title").textContent = lab.device;
+    $("cisco-log").innerHTML = `<div class="log-line-sys">--- ${lab.device} ---</div>`;
+    $("cisco-feedback").classList.add("hidden");
+    $("cisco-input").disabled = false;
+    $("cisco-input").value = "";
+    updateCiscoStep();
+  }
+
+  function updateCiscoStep() {
+    const lab = CISCO_LABS[activeLabIdx];
+    const fb = $("cisco-feedback");
+    if (activeStepIdx >= lab.steps.length) {
+      $("cisco-task").textContent = "🎉 Bu senaryodaki tüm komutları doğru yazdın!";
+      $("cisco-prompt").textContent = "Tamamlandı ✓";
+      $("cisco-input").disabled = true;
+      fb.className = "terminal-feedback done";
+      fb.textContent = "Harika! Yukarıdan sıradaki sekmeye geçebilirsin.";
+      return;
+    }
+    const st = lab.steps[activeStepIdx];
+    $("cisco-prompt").textContent = st.prompt;
+    $("cisco-task").textContent = st.task;
+    $("cisco-input").focus();
+  }
+
+  $("cisco-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const lab = CISCO_LABS[activeLabIdx];
+    if (activeStepIdx >= lab.steps.length) return;
+    const st = lab.steps[activeStepIdx];
+    const raw = $("cisco-input").value.trim();
+    const norm = raw.toLowerCase().replace(/\s+/g, " ");
+    const fb = $("cisco-feedback");
+
+    if (!norm) return;
+
+    if (st.match(norm)) {
+      const log = $("cisco-log");
+      log.innerHTML += `<div class="log-line-ok">${st.prompt} ${raw}</div>`;
+      log.innerHTML += `<div class="log-line-sys">${st.reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+      $("cisco-input").value = "";
+      fb.classList.add("hidden");
+      activeStepIdx++;
+      updateCiscoStep();
+    } else {
+      fb.className = "terminal-feedback err";
+      fb.textContent = `❌ Tam olmadı. Tekrar dene veya 'İpucu Göster'e bas.`;
+    }
+  });
+
+  $("btn-cisco-hint").addEventListener("click", () => {
+    const lab = CISCO_LABS[activeLabIdx];
+    if (activeStepIdx >= lab.steps.length) return;
+    const st = lab.steps[activeStepIdx];
+    const fb = $("cisco-feedback");
+    fb.className = "terminal-feedback hint";
+    fb.textContent = `💡 İpucu: ${st.hint}`;
+    $("cisco-input").focus();
+  });
+
+  $("btn-cisco-reset").addEventListener("click", () => loadCiscoLab(activeLabIdx));
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

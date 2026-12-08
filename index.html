@@ -41,9 +41,13 @@
         </div>
       </section>
 
-      <!-- Deneme Sınavı + Yanlışları Tekrar Et Butonları -->
+      <!-- Deneme Sınavı + Cisco Komut Pratiği + Yanlışları Tekrar Et -->
       <button id="btn-exam-mode" class="btn btn-primary full-width">
         ⏱ Deneme Sınavı Başlat (25 Soru · 25 Dk)
+      </button>
+
+      <button id="btn-cisco-lab" class="btn btn-cisco full-width">
+        ⌨️ Cisco Komut Pratiği (Yazarak Öğren)
       </button>
 
       <button id="btn-retry-wrong" class="btn btn-danger full-width" disabled>
@@ -115,6 +119,43 @@
       <button id="btn-result-home" class="btn btn-ghost full-width">
         🏠 Ana Sayfaya Dön
       </button>
+    </main>
+
+    <!-- CISCO KOMUT PRATİĞİ EKRANI -->
+    <main id="screen-cisco" class="screen hidden">
+      <div class="cisco-tabs" id="cisco-tabs"></div>
+
+      <div class="cisco-info-card" id="cisco-info-card"></div>
+
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title" id="cisco-term-title">Packet Tracer CLI</span>
+        </div>
+        <div class="terminal-log" id="cisco-log"></div>
+        <div class="terminal-task" id="cisco-task"></div>
+        <form id="cisco-form" class="terminal-input-row" autocomplete="off">
+          <span class="terminal-prompt" id="cisco-prompt">Switch(config)#</span>
+          <input
+            type="text"
+            id="cisco-input"
+            class="terminal-input"
+            placeholder="Komutu yaz..."
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="btn-send">↵</button>
+        </form>
+        <div class="terminal-feedback hidden" id="cisco-feedback"></div>
+      </div>
+
+      <div class="cisco-controls">
+        <button id="btn-cisco-hint" class="btn btn-ghost">💡 İpucu Göster</button>
+        <button id="btn-cisco-reset" class="btn btn-ghost">🔄 Baştan Başla</button>
+      </div>
     </main>
   </div>
 

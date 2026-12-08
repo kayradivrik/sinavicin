@@ -426,3 +426,162 @@ body {
   color: var(--muted);
   font-size: 0.95rem;
 }
+
+/* Cisco CLI Practice */
+.btn-cisco {
+  background: #0d9488;
+  color: #fff;
+}
+
+.cisco-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cisco-tab {
+  flex: 1 1 calc(33% - 8px);
+  min-width: 100px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cisco-tab.active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #fff;
+}
+
+.cisco-info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid #0d9488;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cisco-info-card strong {
+  color: #0d9488;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.terminal-box {
+  background: #090d16;
+  color: #e2e8f0;
+  border-radius: var(--radius);
+  border: 1px solid #1e293b;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  background: #111827;
+  border-bottom: 1px solid #1e293b;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot.red { background: #ef4444; }
+.dot.yellow { background: #f59e0b; }
+.dot.green { background: #22c55e; }
+
+.terminal-title {
+  margin-left: 6px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.terminal-log {
+  padding: 12px;
+  min-height: 110px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.log-line-ok { color: #4ade80; }
+.log-line-sys { color: #38bdf8; }
+
+.terminal-task {
+  padding: 10px 12px;
+  background: #131c31;
+  border-top: 1px solid #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.88rem;
+  color: #f8fafc;
+}
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: #0f172a;
+  border-top: 1px solid #1e293b;
+}
+
+.terminal-prompt {
+  color: #2dd4bf;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.btn-send {
+  background: #0d9488;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.terminal-feedback {
+  padding: 8px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.84rem;
+  border-top: 1px solid #1e293b;
+}
+
+.terminal-feedback.err { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+.terminal-feedback.hint { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+.terminal-feedback.done { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+.cisco-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
